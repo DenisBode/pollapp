@@ -13,13 +13,17 @@ export class SurveyList {
   dbService = inject(Supabase);
 
   activeTab = signal<'running' | 'finished'>('running');
-  selectedCategory = signal<string>('all');
+  selectedCategory = signal({ running: 'all', finished: 'all' });
   categories = CATEGORIES;
+
+  setCategory(value: string) {
+    this.selectedCategory.update((current) => ({ ...current, [this.activeTab()]: value }));
+  }
 
   visibleSurveys = computed(() => {
     const surveys = this.dbService.surveys();
     const tab = this.activeTab();
-    const category = this.selectedCategory();
+    const category = this.selectedCategory()[tab];
 
     let result;
     if (tab === 'running') {

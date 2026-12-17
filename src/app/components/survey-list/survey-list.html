@@ -2,14 +2,12 @@
 <button (click)="activeTab.set('finished')">Abgeschlossene Umfragen</button>
 <p>{{ activeTab() }}</p>
 
-<button (click)="selectedCategory.set('all')">Alle</button>
-<button (click)="selectedCategory.set('Team Activities')">Team Activities</button>
-<button (click)="selectedCategory.set('Technology & Innovation')">Technology & Innovation</button>
-
-<select (change)="selectedCategory.set($any($event.target).value)">
-  <option value="all">Alle</option>
+<select (change)="setCategory($any($event.target).value)">
+  <option value="all" [selected]="selectedCategory()[activeTab()] === 'all'">Alle</option>
   @for (category of categories; track category) {
-    <option [value]="category">{{ category }}</option>
+    <option [value]="category" [selected]="selectedCategory()[activeTab()] === category">
+      {{ category }}
+    </option>
   }
 </select>
 
