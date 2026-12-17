@@ -1,6 +1,5 @@
 <button (click)="activeTab.set('running')">Laufende Umfragen</button>
 <button (click)="activeTab.set('finished')">Abgeschlossene Umfragen</button>
-<p>{{ activeTab() }}</p>
 
 <select (change)="setCategory($any($event.target).value)">
   <option value="all" [selected]="selectedCategory()[activeTab()] === 'all'">Alle</option>
@@ -12,5 +11,10 @@
 </select>
 
 @for (survey of visibleSurveys(); track survey.id) {
+  <app-survey-card [survey]="survey" />
+}
+
+<h1>Bald endende Umfragen</h1>
+@for (survey of endingSoon(); track survey.id) {
   <app-survey-card [survey]="survey" />
 }

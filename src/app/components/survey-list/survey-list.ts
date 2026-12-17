@@ -3,6 +3,8 @@ import { Supabase } from '../../service/supabase';
 import { SurveyCard } from '../survey-card/survey-card';
 import { CATEGORIES } from '../../constants/categories';
 
+const SOON_DAYS = 7;
+
 @Component({
   imports: [SurveyCard],
   selector: 'app-survey-list',
@@ -41,6 +43,20 @@ export class SurveyList {
     }
 
     return result;
+  });
+
+  endingSoon = computed(() => {
+    const now = new Date().getTime();
+    const limit = now + SOON_DAYS * 24 * 60 * 60 * 1000;
+
+    return this.dbService
+      .surveys()
+      .filter((survey) => {
+        if (survey.end_date === null) return false;
+        const end = new Date(survey.end_date).getTime();
+        return end > now && end < limit;
+      })
+      .sort((a, b) => new Date(a.end_date!).getTime() - new Date(b.end_date!).getTime());
   });
 
   ngOnInit() {
