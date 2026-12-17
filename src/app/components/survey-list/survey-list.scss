@@ -1,4 +1,5 @@
 @use '../../../styles/colors' as *;
+@use '../../../styles/interactions' as *;
 
 :host {
   display: flex;
@@ -68,6 +69,7 @@
   font-size: 16px;
   font-weight: 400;
   cursor: pointer;
+  @include hover-tab('.tab-active');
 }
 
 .tab-active {

@@ -18,3 +18,10 @@ $shadow-purple-30: rgba(41, 6, 87, 0.3); // #290657 @30%
 $card-list-bg: rgba(217, 217, 217, 0.08); // #d9d9d9 @8%, Listenkarte
 $shadow-dark-25: rgba(0, 0, 0, 0.25); // Schatten bald endende Karten
 $error: #ff8a7a; // Fehlermeldungen, nicht in Figma definiert
+$survey-box-bg: rgba(142, 112, 153, 0.1); // #8e7099 @10%, Umfrage-Box Detailseite
+
+// Hover-Zustaende laut Figma
+$primary-orange-60: rgba(255, 183, 112, 0.6); // Secondary Button Hover
+$secondary-orange-40: rgba(255, 207, 161, 0.4); // Antwortzeile Hover
+$card-list-bg-hover: rgba(217, 217, 217, 0.16); // #d9d9d9 @16%, Listenkarte Hover
+$bg-card-20: rgba(250, 245, 254, 0.2); // #faf5fe @20%, Tertiary Button Hover

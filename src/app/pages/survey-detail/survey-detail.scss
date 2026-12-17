@@ -1,0 +1,80 @@
+@use '../../../styles/colors' as *;
+@use '../../../styles/interactions' as *;
+
+// Helle Seite nur fuer die Detailansicht (Startseite bleibt dunkel)
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: $off-white;
+}
+
+// Schritt 1: Zwei-Spalten-Layout
+.detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 42px;
+  max-width: 1218px;
+  margin: 0 auto;
+  padding: 40px 0 80px;
+}
+
+.survey {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 702px;
+  padding: 40px;
+  border-radius: 0 160px 0 0;
+  background-color: $survey-box-bg;
+}
+
+.results {
+  width: 315px;
+  margin-top: 94px;
+}
+
+// Antwortzeile: nur Hover aus _interactions, restliches Styling folgt in Schritt 3
+.answer {
+  @include hover-answer;
+}
+
+// Schritt 2: Kopf der Umfrage
+.badge {
+  align-self: flex-start;
+  padding: 3px 12px 3px 8px;
+  border-radius: 0 14px 0 0;
+  background-color: $primary-orange;
+  color: $text-dark;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  max-width: 608px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.meta-date {
+  color: $primary-purple;
+}
+
+.meta-category {
+  color: $text-dark;
+}
+
+.title {
+  font-family: 'Nerko One', cursive;
+  font-size: 56px;
+  font-weight: 400;
+  color: $headline-orange;
+}
+
+.description {
+  color: $primary-purple;
+  font-size: 16px;
+  font-weight: 500;
+}

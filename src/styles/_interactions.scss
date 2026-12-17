@@ -1,0 +1,75 @@
+@use 'colors' as *;
+
+// Zentrale Hover-Zustaende laut Figma (Komponenten-Varianten "hover").
+// Einbinden in einer Komponente:
+//   @use '../../../styles/interactions' as *;
+//   .mein-button { @include hover-primary-button; }
+
+// Dauern laut Figma-Prototyp (Smart Animate, ease-out)
+$transition-fast: 0.1s ease-out; // Bald-endende-Karte
+$transition-default: 0.3s ease-out; // Primary Button, Listenkarte
+
+// Primary Button: $secondary-orange -> $primary-orange
+@mixin hover-primary-button {
+  transition: background-color $transition-default;
+
+  &:hover:not(:disabled) {
+    background-color: $primary-orange;
+  }
+}
+
+// Secondary Button: Orange 30 % -> 60 % (Figma ohne Animation)
+@mixin hover-secondary-button {
+  &:hover:not(:disabled) {
+    background-color: $primary-orange-60;
+  }
+}
+
+// Tertiary Button: transparent -> $bg-card 20 % (Figma ohne Animation)
+@mixin hover-tertiary-button {
+  &:hover:not(:disabled) {
+    background-color: $bg-card-20;
+  }
+}
+
+// Reiter: Hover $secondary-orange, der aktive Reiter bleibt $primary-orange
+@mixin hover-tab($active-class: '.tab-active') {
+  &:not(#{$active-class}):hover {
+    background-color: $secondary-orange;
+  }
+}
+
+// Bald-endende-Karte: Hintergrund $purple-light, Badge $primary-orange
+@mixin hover-card-soon($badge: '.card-deadline') {
+  transition: background-color $transition-fast;
+
+  #{$badge} {
+    transition: background-color $transition-fast;
+  }
+
+  &:hover {
+    background-color: $purple-light;
+
+    #{$badge} {
+      background-color: $primary-orange;
+    }
+  }
+}
+
+// Listenkarte: Hintergrund 8 % -> 16 %
+@mixin hover-card-list {
+  transition: background-color $transition-default;
+
+  &:hover {
+    background-color: $card-list-bg-hover;
+  }
+}
+
+// Antwortzeile Detailseite: $secondary-orange 40 %, Radius 3 (Figma ohne Animation)
+@mixin hover-answer {
+  border-radius: 3px;
+
+  &:hover {
+    background-color: $secondary-orange-40;
+  }
+}
