@@ -1,13 +1,13 @@
 import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { RealtimeChannel } from '@supabase/supabase-js';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { Supabase } from '../../service/supabase';
 import { Option, Question } from '../../models/survey';
 import { Header } from '../../components/header/header';
 
 @Component({
-  imports: [DatePipe, Header],
+  imports: [DatePipe, Header, RouterLink],
   selector: 'app-survey-detail',
   styleUrl: './survey-detail.scss',
   templateUrl: './survey-detail.html',
@@ -25,6 +25,8 @@ export class SurveyDetail implements OnInit, OnDestroy {
   });
 
   questions = signal<Question[]>([]);
+  // Ergebnisse auf dem Handy auf-/zuklappbar (Desktop immer sichtbar)
+  showResults = signal(true);
 
   totalVotes = computed(() => this.options().reduce((sum, option) => sum + option.votes, 0));
 

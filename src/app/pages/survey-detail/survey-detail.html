@@ -3,7 +3,12 @@
 <div class="detail">
   <section class="survey">
     @if (dbService.currentSurvey(); as survey) {
-      <span class="badge">Published</span>
+      <div class="survey-head">
+        <span class="badge">Published</span>
+        <a class="btn-close" routerLink="/" aria-label="Close survey">
+          <img src="img/close.svg" alt="" />
+        </a>
+      </div>
 
       <div class="meta">
         @if (survey.end_date) {
@@ -61,26 +66,38 @@
     }
   </section>
 
-  <section class="results">
-    <h2 class="results-title">Survey results <span class="results-live">LIVE</span></h2>
+  <section class="results" [class.results-collapsed]="!showResults()">
+    <button
+      class="results-toggle"
+      type="button"
+      [attr.aria-expanded]="showResults()"
+      (click)="showResults.set(!showResults())"
+    >
+      {{ showResults() ? 'Close results' : 'Show results' }}
+      <span class="results-arrow"></span>
+    </button>
 
-    @if (totalVotes() === 0) {
-      <p class="results-empty">There are no answers yet.</p>
-    } @else {
-      @for (question of questions(); track question.id) {
-        <div class="results-block">
-          <h3 class="results-question">{{ question.text }}</h3>
-          @for (option of optionsFor(question.id); track option.id) {
-            <div class="result-row">
-              <span class="result-letter">{{ letter($index) }}</span>
-              <div class="bar">
-                <div class="bar-fill" [style.width.%]="percent(option)"></div>
+    <div class="results-body">
+      <h2 class="results-title">Survey results <span class="results-live">LIVE</span></h2>
+
+      @if (totalVotes() === 0) {
+        <p class="results-empty">There are no answers yet.</p>
+      } @else {
+        @for (question of questions(); track question.id) {
+          <div class="results-block">
+            <h3 class="results-question">{{ question.text }}</h3>
+            @for (option of optionsFor(question.id); track option.id) {
+              <div class="result-row">
+                <span class="result-letter">{{ letter($index) }}</span>
+                <div class="bar">
+                  <div class="bar-fill" [style.width.%]="percent(option)"></div>
+                </div>
+                <span class="result-percent">{{ percent(option) }}%</span>
               </div>
-              <span class="result-percent">{{ percent(option) }}%</span>
-            </div>
-          }
-        </div>
+            }
+          </div>
+        }
       }
-    }
+    </div>
   </section>
 </div>

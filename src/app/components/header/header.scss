@@ -1,13 +1,19 @@
 @use '../../../styles/colors' as *;
 @use '../../../styles/interactions' as *;
+@use '../../../styles/breakpoints' as *;
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  max-width: 1218px;
-  margin: 0 auto;
+  gap: 16px;
   padding-top: 39px;
+  @include page-width;
+
+  @include respond-to(sm) {
+    align-items: center;
+    padding-top: 20px;
+  }
 }
 
 .header-logo {
@@ -20,6 +26,11 @@
 .header-icon {
   width: 69px;
   height: 50px;
+
+  @include respond-to(sm) {
+    width: 48px;
+    height: 35px;
+  }
 }
 
 .header-title {
@@ -45,5 +56,10 @@
   font-weight: 700;
   text-decoration: none;
   @include hover-primary-button;
+
+  // Figma mobil zeigt im Header nur das Logo
+  @include respond-to(sm) {
+    display: none;
+  }
   @include primary-button-icon;
 }

@@ -1,6 +1,10 @@
 <header class="header" [class.header-light]="theme() === 'light'">
   <a class="header-logo" routerLink="/">
-    <img class="header-icon" src="img/logo-icon.png" alt="" />
+    <img
+      class="header-icon"
+      [src]="theme() === 'light' ? 'img/logo-icon-dark.png' : 'img/logo-icon.png'"
+      alt=""
+    />
     <span class="header-title">Poll App</span>
   </a>
 

@@ -1,11 +1,13 @@
 @use '../../../styles/colors' as *;
 @use '../../../styles/interactions' as *;
+@use '../../../styles/breakpoints' as *;
 
 :host {
   display: flex;
   flex-direction: column;
   gap: 40px;
   width: 1042px;
+  max-width: 100%;
   margin: 0 auto;
 }
 
@@ -20,6 +22,15 @@
   font-size: 72px;
   font-weight: 400;
   color: $primary-orange;
+
+  @include respond-to(md) {
+    font-size: 56px;
+  }
+
+  @include respond-to(sm) {
+    font-size: 40px;
+    text-align: center;
+  }
 }
 
 .soon {
@@ -31,13 +42,36 @@
 .soon-title {
   font-size: 32px;
   font-weight: 500;
+
+  @include respond-to(sm) {
+    font-size: 24px;
+  }
 }
 
 .soon-cards {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 32px;
   padding: 0 10px;
+
+  // Figma mobil: eine Reihe, seitlich wischbar, naechste Karte schaut rechts heraus
+  @include respond-to(sm) {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 16px;
+    margin-inline: -$page-gutter-sm; // Reihe bis an den Bildschirmrand
+    padding: 0 $page-gutter-sm 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: $page-gutter-sm;
+    scrollbar-width: none;
+
+    > * {
+      flex-shrink: 0;
+      scroll-snap-align: start;
+    }
+  }
 }
 
 .surveys {
@@ -51,6 +85,11 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 40px;
+
+  @include respond-to(sm) {
+    flex-direction: column;
+    gap: 16px;
+  }
 }
 
 .tabs {
@@ -70,6 +109,7 @@
   font-weight: 400;
   cursor: pointer;
   @include hover-tab('.tab-active');
+  @include touch-target;
 }
 
 .tab-active {
@@ -89,6 +129,10 @@
   appearance: none;
   cursor: pointer;
 
+  @include respond-to(md) {
+    height: 44px; // Touch-Ziel
+  }
+
   option {
     color: $text-dark;
     font-weight: 500;
@@ -99,4 +143,8 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
+
+  @include respond-to(md) {
+    grid-template-columns: 1fr;
+  }
 }

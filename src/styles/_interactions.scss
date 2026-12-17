@@ -5,6 +5,21 @@
 //   @use '../../../styles/interactions' as *;
 //   .mein-button { @include hover-primary-button; }
 
+// Hover nur mit Maus (sonst "klebt" er auf Touchgeraeten nach dem Tippen).
+// Dazu :active als kurzes Feedback beim Druecken (Figma mobil: "on press").
+// $filter haengt eine Bedingung an, z. B. ':not(:disabled)'.
+@mixin on-hover($filter: '') {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover#{$filter} {
+      @content;
+    }
+  }
+
+  &:active#{$filter} {
+    @content;
+  }
+}
+
 // Dauern laut Figma-Prototyp (Smart Animate, ease-out)
 $transition-fast: 0.1s ease-out; // Bald-endende-Karte
 $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
@@ -13,28 +28,28 @@ $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
 @mixin hover-primary-button {
   transition: background-color $transition-default;
 
-  &:hover:not(:disabled) {
+  @include on-hover(':not(:disabled)') {
     background-color: $primary-orange;
   }
 }
 
 // Secondary Button: Orange 30 % -> 60 % (Figma ohne Animation)
 @mixin hover-secondary-button {
-  &:hover:not(:disabled) {
+  @include on-hover(':not(:disabled)') {
     background-color: $primary-orange-60;
   }
 }
 
 // Tertiary Button: transparent -> $bg-card 20 % (Figma ohne Animation)
 @mixin hover-tertiary-button {
-  &:hover:not(:disabled) {
+  @include on-hover(':not(:disabled)') {
     background-color: $bg-card-20;
   }
 }
 
 // Reiter: Hover $secondary-orange, der aktive Reiter bleibt $primary-orange
 @mixin hover-tab($active-class: '.tab-active') {
-  &:not(#{$active-class}):hover {
+  @include on-hover(':not(#{$active-class})') {
     background-color: $secondary-orange;
   }
 }
@@ -47,7 +62,7 @@ $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
     transition: background-color $transition-fast;
   }
 
-  &:hover {
+  @include on-hover {
     background-color: $purple-light;
 
     #{$badge} {
@@ -60,7 +75,7 @@ $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
 @mixin hover-card-list {
   transition: background-color $transition-default;
 
-  &:hover {
+  @include on-hover {
     background-color: $card-list-bg-hover;
   }
 }
@@ -69,7 +84,7 @@ $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
 @mixin hover-answer {
   border-radius: 3px;
 
-  &:hover {
+  @include on-hover {
     background-color: $secondary-orange-40;
   }
 }
@@ -98,10 +113,13 @@ $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
     }
   }
 
-  &:hover .btn-icon {
-    width: 24px;
-    margin-left: 10px;
-    opacity: 1;
+  // nur mit Maus, auf Touch soll der Button beim Tippen nicht breiter werden
+  @media (hover: hover) and (pointer: fine) {
+    &:hover .btn-icon {
+      width: 24px;
+      margin-left: 10px;
+      opacity: 1;
+    }
   }
 }
 
@@ -110,5 +128,20 @@ $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+  }
+}
+
+// Vergroessert nur die Klickflaeche auf mind. 44 x 44 px (Touch), sieht unveraendert aus
+@mixin touch-target {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
   }
 }

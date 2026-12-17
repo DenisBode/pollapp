@@ -1,5 +1,6 @@
 @use '../../../styles/colors' as *;
 @use '../../../styles/interactions' as *;
+@use '../../../styles/breakpoints' as *;
 
 // Hover der Illustration: Teile gleiten mit leichtem Nachfedern an ihre Hover-Position
 $move-duration: 0.5s; // Figma: 0.25s
@@ -8,6 +9,16 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1); // federt kurz ueber das Ziel h
 .hero {
   display: flex;
   gap: 32px;
+
+  @include respond-to(lg) {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  @include respond-to(sm) {
+    gap: 24px;
+  }
 }
 
 .hero-text {
@@ -15,14 +26,34 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1); // federt kurz ueber das Ziel h
   flex-direction: column;
   align-items: flex-start;
   width: 712px;
+  max-width: 100%;
+
+  // Figma mobil: Titel, Grafik, Text, Button. Wrapper aufloesen, damit "order" greift
+  @include respond-to(sm) {
+    display: contents;
+  }
 }
 
 .hero-title {
   font-family: 'Nerko One', cursive;
   font-size: 100px;
   font-weight: 400;
-  line-height: 89px;
+  line-height: 0.89;
   color: $primary-orange;
+
+  @include respond-to(xl) {
+    font-size: 80px;
+  }
+
+  @include respond-to(md) {
+    font-size: 64px;
+  }
+
+  @include respond-to(sm) {
+    order: 1;
+    align-self: flex-start;
+    font-size: 48px;
+  }
 }
 
 .hero-subtitle {
@@ -30,6 +61,13 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1); // federt kurz ueber das Ziel h
   margin-top: 24px;
   font-size: 24px;
   font-weight: 600;
+
+  @include respond-to(sm) {
+    order: 3;
+    align-self: stretch;
+    margin-top: 0;
+    font-size: 18px;
+  }
 }
 
 .btn-primary {
@@ -45,6 +83,20 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1); // federt kurz ueber das Ziel h
   cursor: pointer;
   @include hover-primary-button;
   @include primary-button-icon;
+
+  // Figma mobil: mittig, orange, Plus immer sichtbar (kein Hover auf Touch)
+  @include respond-to(sm) {
+    order: 4;
+    align-self: center;
+    margin-top: 0;
+    background-color: $primary-orange;
+
+    .btn-icon {
+      width: 24px;
+      margin-left: 10px;
+      opacity: 1;
+    }
+  }
 }
 
 // Illustration: Handy + 4 Einzelteile, absolut im 426 x 420 Container (Werte aus Figma)
@@ -53,6 +105,14 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1); // federt kurz ueber das Ziel h
   flex-shrink: 0;
   width: 426px;
   height: 420px;
+
+  // Kleiner skalieren, statt alle Einzelpositionen neu zu rechnen (eigene Annahme)
+  @include respond-to(sm) {
+    order: 2;
+    margin-bottom: -126px; // 420px * 0.3, Platz unter der verkleinerten Grafik freigeben
+    transform: scale(0.7);
+    transform-origin: top center;
+  }
 }
 
 .visual-phone {

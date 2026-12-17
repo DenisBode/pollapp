@@ -1,5 +1,6 @@
 @use '../../../styles/colors' as *;
 @use '../../../styles/interactions' as *;
+@use '../../../styles/breakpoints' as *;
 
 :host {
   display: block;
@@ -40,6 +41,10 @@ a {
 .card-title {
   font-size: 24px;
   font-weight: 700;
+
+  @include respond-to(sm) {
+    font-size: 20px;
+  }
 }
 
 .card-deadline {
@@ -57,6 +62,13 @@ a {
   width: 321px;
   height: 310px;
   padding: 40px 44px;
+
+  // Figma "Highlights card_ Mob.": 250 x 233
+  @include respond-to(sm) {
+    width: 250px;
+    height: 233px;
+    padding: 28px 24px;
+  }
   border-radius: 0 80px 0 0;
   background-color: $bg-card;
   box-shadow: 0 4px 4px $shadow-dark-25;
@@ -71,6 +83,10 @@ a {
 
   .card-title {
     font-size: 26px;
+
+    @include respond-to(sm) {
+      font-size: 20px;
+    }
   }
 
   .card-deadline {

@@ -1,5 +1,6 @@
 @use '../../../styles/colors' as *;
 @use '../../../styles/interactions' as *;
+@use '../../../styles/breakpoints' as *;
 
 // Werte aus dem Figma-Screenshot "Create Survey" geschaetzt (Figma-Abruflimit), siehe Kommentare
 
@@ -16,6 +17,15 @@
   border-radius: 0 100px 0 0; // geschaetzt
   background-color: $primary-purple;
   color: $white;
+
+  @include respond-to(md) {
+    padding: 32px 24px;
+  }
+
+  @include respond-to(sm) {
+    padding: 24px 16px;
+    border-radius: 0 60px 0 0; // geschaetzt
+  }
 }
 
 .create-head {
@@ -23,6 +33,10 @@
   justify-content: space-between;
   align-items: flex-end;
   padding-right: 0;
+
+  @include respond-to(sm) {
+    align-items: flex-start;
+  }
 }
 
 .badge-draft {
@@ -41,6 +55,11 @@
   font-size: 48px; // geschaetzt
   font-weight: 400;
   color: $headline-orange;
+
+  @include respond-to(sm) {
+    font-size: 36px;
+    line-height: 1;
+  }
 }
 
 // Secondary Button mit X
@@ -58,10 +77,27 @@
   font-weight: 700;
   cursor: pointer;
   @include hover-secondary-button;
+  @include touch-target;
 
   img {
     width: 20px;
     filter: brightness(0) invert(1); // close.svg ist lila, in Figma weiss
+  }
+
+  // Figma mobil: nur das X
+  @include respond-to(sm) {
+    padding: 4px;
+  }
+}
+
+.btn-cancel-text {
+  @include respond-to(sm) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 }
 
@@ -72,6 +108,56 @@
   padding: 48px 64px 64px 32px; // geschaetzt
   border-radius: 0 80px 0 0; // geschaetzt
   background-color: $overlay-purple;
+
+  // Figma mobil: eine Spalte, Reihenfolge Name, Kategorie, Datum, Beschreibung, Fragen
+  @include respond-to(lg) {
+    flex-direction: column;
+    gap: 16px;
+    padding: 32px 24px;
+  }
+
+  @include respond-to(sm) {
+    padding: 24px 16px;
+    border-radius: 0 40px 0 0; // geschaetzt
+  }
+}
+
+// Spalten aufloesen, damit "order" die Felder neu sortieren kann
+// (.panel davor, damit die Regel staerker ist als .panel-col / .field-row weiter unten)
+.panel .panel-col,
+.panel .field-row {
+  @include respond-to(lg) {
+    display: contents;
+  }
+}
+
+.field-title {
+  order: 1;
+}
+
+.field-category {
+  order: 2;
+}
+
+.field-enddate {
+  order: 3;
+}
+
+.field-description {
+  order: 4;
+}
+
+.question-block {
+  order: 5;
+}
+
+.panel .btn-next-question,
+.panel .question-limit {
+  order: 6;
+
+  @include respond-to(lg) {
+    align-self: center;
+  }
 }
 
 .panel-col {
@@ -107,6 +193,7 @@
   justify-content: space-between;
   align-items: center;
   width: 429px;
+  max-width: 100%;
 }
 
 // Papierkorb laut Figma-Komponente "Delete": 26x26, Icon weiss.
@@ -123,6 +210,7 @@
   border-radius: 3px;
   background: none;
   cursor: pointer;
+  @include touch-target;
 
   &::before {
     content: '';
@@ -133,7 +221,7 @@
   }
 
   // Figma "hover": Hintergrund Weiss mit $primary-orange 60 %, Icon $primary-purple
-  &:hover {
+  @include on-hover {
     background-color: $delete-hover-bg;
 
     &::before {
@@ -161,7 +249,7 @@
   appearance: none;
   cursor: pointer;
 
-  &:hover {
+  @include on-hover {
     border-color: $bg-card;
     background-color: $secondary-orange-60;
   }
@@ -208,6 +296,7 @@
 // Eingabefeld laut Figma-Komponente "Imput field"
 .field-input {
   width: 429px;
+  max-width: 100%;
   height: 37px;
   padding: 7px 13px;
   border: none;
@@ -230,11 +319,16 @@
 .field-textarea {
   width: 417px; // geschaetzt
   height: 108px; // geschaetzt
+
+  @include respond-to(lg) {
+    width: 100%;
+  }
   resize: vertical;
 }
 
 // Dropdown wie "Sort by categories" auf der Startseite
 .category-select {
+  align-self: flex-start;
   height: 32px;
   padding: 4px 34px 4px 10px;
   border: none;
@@ -264,9 +358,12 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  width: 100%;
+  max-width: 429px;
 
   .field-input {
-    width: 363px; // geschaetzt
+    flex: 0 1 363px; // geschaetzt, darf schrumpfen
+    min-width: 0;
   }
 }
 
@@ -303,6 +400,11 @@
 .create-foot {
   display: flex;
   justify-content: flex-end;
+
+  // Figma mobil: Publish mittig
+  @include respond-to(sm) {
+    justify-content: center;
+  }
 }
 
 .btn-publish {
@@ -345,6 +447,7 @@
   align-items: flex-start;
   gap: 15px;
   width: 357px;
+  max-width: calc(100vw - 32px); // passt auch auf schmale Handys
   padding: 14px 24px 14px 26px;
   border-radius: 5px 50px 5px 5px;
   background-color: $orange-light;

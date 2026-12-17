@@ -5,14 +5,14 @@
       <h2 class="create-title">Create new survey</h2>
     </div>
     <button class="btn-cancel" type="button" (click)="closed.emit()">
-      Cancel
+      <span class="btn-cancel-text">Cancel</span>
       <img src="img/close.svg" alt="" />
     </button>
   </div>
 
   <div class="panel">
     <div class="panel-col">
-      <div class="field">
+      <div class="field field-title">
         <label class="field-label" for="title">Survey name</label>
         <input class="field-input" id="title" type="text" [formControl]="title" />
         @if (title.invalid && title.touched) {
@@ -21,14 +21,14 @@
       </div>
 
       <div class="field-row">
-        <div class="field">
+        <div class="field field-enddate">
           <label class="field-label" for="endDate">
             Set end date <span class="field-optional">(optional)</span>
           </label>
           <input class="field-input field-date" id="endDate" type="date" [formControl]="endDate" />
         </div>
 
-        <div class="field">
+        <div class="field field-category">
           <label class="visually-hidden" for="category">Choose category</label>
           <select class="category-select" id="category" [formControl]="category">
             <option value="">Choose category</option>
@@ -98,7 +98,7 @@
     </div>
 
     <div class="panel-col">
-      <div class="field">
+      <div class="field field-description">
         <label class="field-label" for="description">
           Describing text <span class="field-optional">(optional)</span>
         </label>
