@@ -1,6 +1,6 @@
 <label for="category">Choose category</label>
 <select id="category" [formControl]="category">
-  <option value="">Choose category</option>
+  <option value="">Choose category:</option>
   @for (item of categories; track item) {
     <option [value]="item">{{ item }}</option>
   }
@@ -8,17 +8,36 @@
 <p>{{ category.value }}</p>
 <p>{{ category.valid }}</p>
 
-<label for="title">Survey name</label>
+<label for="title">Survey name: </label>
 <input id="title" type="text" [formControl]="title" />
 <p>{{ title.value }}</p>
 <p>{{ title.valid }}</p>
 
-<label for="endDate">Set end date (optional)</label>
+<label for="endDate">Set end date (optional): </label>
 <input id="endDate" type="date" [formControl]="endDate" />
 <p>{{ endDate.value }}</p>
 <p>{{ endDate.valid }}</p>
 
-<label for="description">Describing text (optional)</label>
+<label for="description">Describing text (optional): </label>
 <textarea id="description" [formControl]="description"></textarea>
 <p>{{ description.value }}</p>
 <p>{{ description.valid }}</p>
+
+<label for="question">Question: </label>
+<input id="question" type="text" [formControl]="question" />
+<p>{{ question.value }}</p>
+<p>{{ question.valid }}</p>
+
+@for (answer of answers; track answer) {
+  <label for="answer{{ $index }}">Answer {{ letter($index) }}</label>
+  <input id="answer{{ $index }}" type="text" [formControl]="answer" />
+  @if (answers.length > minAnswers) {
+    <button type="button" (click)="removeAnswer($index)">Remove</button>
+  }
+  <p>{{ answer.value }}</p>
+  <p>{{ answer.valid }}</p>
+}
+
+@if (answers.length < maxAnswers) {
+  <button type="button" (click)="addAnswer()">Add answer</button>
+}
