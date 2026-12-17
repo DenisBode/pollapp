@@ -13,6 +13,8 @@ export class App {
   protected readonly title = signal('pollapp');
   dbService = inject(Supabase);
 
+  activeTab = signal<'running' | 'finished'>('running');
+
   ngOnInit() {
     this.dbService.getSurveys();
   }
