@@ -1,6 +1,7 @@
 import { Component, computed, signal, inject } from '@angular/core';
 import { Supabase } from '../../service/supabase';
 import { SurveyCard } from '../survey-card/survey-card';
+import { CATEGORIES } from '../../constants/categories';
 
 @Component({
   imports: [SurveyCard],
@@ -13,6 +14,7 @@ export class SurveyList {
 
   activeTab = signal<'running' | 'finished'>('running');
   selectedCategory = signal<string>('all');
+  categories = CATEGORIES;
 
   visibleSurveys = computed(() => {
     const surveys = this.dbService.surveys();

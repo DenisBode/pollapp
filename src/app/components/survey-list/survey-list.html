@@ -6,6 +6,13 @@
 <button (click)="selectedCategory.set('Team Activities')">Team Activities</button>
 <button (click)="selectedCategory.set('Technology & Innovation')">Technology & Innovation</button>
 
+<select (change)="selectedCategory.set($any($event.target).value)">
+  <option value="all">Alle</option>
+  @for (category of categories; track category) {
+    <option [value]="category">{{ category }}</option>
+  }
+</select>
+
 @for (survey of visibleSurveys(); track survey.id) {
   <app-survey-card [survey]="survey" />
 }
