@@ -31,8 +31,6 @@ $hover-duration: 0.25s;
 }
 
 .btn-primary {
-  display: inline-flex;
-  align-items: center;
   margin-top: 40px;
   padding: 12px 16px;
   border: none;
@@ -44,31 +42,7 @@ $hover-duration: 0.25s;
   font-weight: 700;
   cursor: pointer;
   @include hover-primary-button;
-
-  &:hover .btn-icon {
-    width: 24px;
-    margin-left: 10px;
-    opacity: 1;
-  }
-}
-
-// Plus-Icon: unsichtbar und 0 breit, blendet beim Hover ein (Figma "hover Add")
-.btn-icon {
-  display: flex;
-  width: 0;
-  height: 24px;
-  margin-left: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition:
-    width $transition-default,
-    margin-left $transition-default,
-    opacity $transition-default;
-
-  img {
-    width: 24px;
-    height: 24px;
-  }
+  @include primary-button-icon;
 }
 
 // Illustration: alle Teile liegen absolut im 426 x 420 Container (Werte aus Figma)

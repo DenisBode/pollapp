@@ -1,0 +1,13 @@
+<header class="header" [class.header-light]="theme() === 'light'">
+  <a class="header-logo" routerLink="/">
+    <img class="header-icon" src="img/logo-icon.png" alt="" />
+    <span class="header-title">Poll App</span>
+  </a>
+
+  @if (theme() === 'light') {
+    <a class="btn-create" routerLink="/" [queryParams]="{ create: 1 }">
+      Create survey
+      <span class="btn-icon"><img src="img/add-circle.png" alt="" /></span>
+    </a>
+  }
+</header>

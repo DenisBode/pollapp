@@ -73,3 +73,34 @@ $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
     background-color: $secondary-orange-40;
   }
 }
+
+// Primary Button mit Icon (Figma "hover Add"): Icon ist 0 breit und blendet beim Hover ein.
+// HTML: <button class="..."> Text <span class="btn-icon"><img ... /></span></button>
+@mixin primary-button-icon {
+  display: inline-flex;
+  align-items: center;
+
+  .btn-icon {
+    display: flex;
+    width: 0;
+    height: 24px;
+    margin-left: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      width $transition-default,
+      margin-left $transition-default,
+      opacity $transition-default;
+
+    img {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  &:hover .btn-icon {
+    width: 24px;
+    margin-left: 10px;
+    opacity: 1;
+  }
+}

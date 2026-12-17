@@ -3,6 +3,14 @@ import { Router } from '@angular/router';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CATEGORIES } from '../../constants/categories';
 import { Supabase } from '../../service/supabase';
+import { NewQuestion } from '../../models/survey';
+
+// Ein Fragenblock im Formular: Fragetext, Mehrfachauswahl, Antwortfelder
+interface QuestionForm {
+  text: FormControl<string | null>;
+  allowMultiple: FormControl<boolean | null>;
+  answers: FormControl<string | null>[];
+}
 
 const MIN_ANSWERS = 2;
 const MAX_ANSWERS = 6;
@@ -25,11 +33,7 @@ export class CreateSurvey {
   title = new FormControl('', { validators: [Validators.required] });
   description = new FormControl('');
   endDate = new FormControl('');
-  question = new FormControl('', { validators: [Validators.required] });
-  answers = [
-    new FormControl('', { validators: [Validators.required] }),
-    new FormControl('', { validators: [Validators.required] }),
-  ];
+  questions: QuestionForm[] = [this.newQuestion()];
 
   maxAnswers = MAX_ANSWERS;
   minAnswers = MIN_ANSWERS;
@@ -38,22 +42,55 @@ export class CreateSurvey {
     return String.fromCharCode(65 + i);
   }
 
-  addAnswer() {
-    if (this.answers.length >= MAX_ANSWERS) return;
-    this.answers.push(new FormControl('', { validators: [Validators.required] }));
+  // Neue leere Frage mit 2 Antwortfeldern
+  newQuestion(): QuestionForm {
+    return {
+      text: new FormControl('', { validators: [Validators.required] }),
+      allowMultiple: new FormControl(false),
+      answers: [this.newAnswer(), this.newAnswer()],
+    };
   }
 
-  removeAnswer(index: number) {
-    if (this.answers.length <= MIN_ANSWERS) return;
-    this.answers.splice(index, 1);
+  newAnswer() {
+    return new FormControl('', { validators: [Validators.required] });
+  }
+
+  addQuestion() {
+    this.questions.push(this.newQuestion());
+  }
+
+  // Papierkorb: Frage 1 wird nur geleert, jede weitere Frage verschwindet ganz
+  deleteQuestion(index: number) {
+    if (index === 0) {
+      const first = this.questions[0];
+      first.text.reset('');
+      first.answers.forEach((answer) => answer.reset(''));
+      return;
+    }
+    this.questions.splice(index, 1);
+  }
+
+  addAnswer(question: QuestionForm) {
+    if (question.answers.length >= MAX_ANSWERS) return;
+    question.answers.push(this.newAnswer());
+  }
+
+  removeAnswer(question: QuestionForm, index: number) {
+    if (question.answers.length <= MIN_ANSWERS) return;
+    question.answers.splice(index, 1);
   }
 
   canPublish() {
     return (
       this.title.valid &&
       this.category.valid &&
-      this.question.valid &&
-      this.answers.every((answer) => answer.valid)
+      this.questions.every(
+        (question) =>
+          question.text.valid &&
+          question.answers.length >= MIN_ANSWERS &&
+          question.answers.length <= MAX_ANSWERS &&
+          question.answers.every((answer) => answer.valid),
+      )
     );
   }
 
@@ -62,12 +99,16 @@ export class CreateSurvey {
     const survey = {
       title: this.title.value!,
       category: this.category.value!,
-      question: this.question.value || null,
+      question: this.questions[0].text.value || null,
       description: this.description.value || null,
       end_date: this.endDate.value || null,
     };
-    const answers = this.answers.map((answer) => answer.value!);
-    const id = await this.dbService.createSurvey(survey, answers);
+    const questions: NewQuestion[] = this.questions.map((question) => ({
+      text: question.text.value!,
+      allowMultiple: !!question.allowMultiple.value,
+      answers: question.answers.map((answer) => answer.value!),
+    }));
+    const id = await this.dbService.createSurvey(survey, questions);
     if (id === null) return;
 
     this.resetForm();
@@ -75,15 +116,12 @@ export class CreateSurvey {
     this.showSuccess.set(true);
   }
 
-  // Alle Felder leeren, wieder 2 leere Antworten
+  // Alle Felder leeren, wieder eine Frage mit 2 leeren Antworten
   resetForm() {
-    [this.category, this.title, this.description, this.endDate, this.question].forEach((control) =>
+    [this.category, this.title, this.description, this.endDate].forEach((control) =>
       control.reset(''),
     );
-    this.answers = [
-      new FormControl('', { validators: [Validators.required] }),
-      new FormControl('', { validators: [Validators.required] }),
-    ];
+    this.questions = [this.newQuestion()];
   }
 
   // Meldung schliessen und zur neuen Umfrage wechseln

@@ -3,10 +3,11 @@ import { RealtimeChannel } from '@supabase/supabase-js';
 import { ActivatedRoute } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { Supabase } from '../../service/supabase';
-import { Option } from '../../models/survey';
+import { Option, Question } from '../../models/survey';
+import { Header } from '../../components/header/header';
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, Header],
   selector: 'app-survey-detail',
   styleUrl: './survey-detail.scss',
   templateUrl: './survey-detail.html',
@@ -23,12 +24,24 @@ export class SurveyDetail implements OnInit, OnDestroy {
     return !!endDate && new Date(endDate) < new Date();
   });
 
+  questions = signal<Question[]>([]);
+
   totalVotes = computed(() => this.options().reduce((sum, option) => sum + option.votes, 0));
 
-  // Anteil einer Antwort an allen Stimmen in Prozent, gerundet
-  percent(votes: number) {
-    const total = this.totalVotes();
-    return total === 0 ? 0 : Math.round((votes / total) * 100);
+  // Antworten einer Frage
+  optionsFor(questionId: number) {
+    return this.options().filter((option) => option.question_id === questionId);
+  }
+
+  // Alle Stimmen einer Frage
+  votesFor(questionId: number) {
+    return this.optionsFor(questionId).reduce((sum, option) => sum + option.votes, 0);
+  }
+
+  // Anteil einer Antwort an allen Stimmen ihrer Frage in Prozent, gerundet
+  percent(option: Option) {
+    const total = option.question_id === null ? this.totalVotes() : this.votesFor(option.question_id);
+    return total === 0 ? 0 : Math.round((option.votes / total) * 100);
   }
 
   letter(i: number) {
@@ -39,6 +52,7 @@ export class SurveyDetail implements OnInit, OnDestroy {
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
       this.dbService.getSurveyById(Number(id));
+      this.dbService.getQuestionsBySurveyId(Number(id)).then((questions) => this.questions.set(questions));
       this.dbService.getOptionsBySurveyId(Number(id)).then((options) => this.options.set(options));
       this.optionsChannel = this.dbService.subscribeToOptions(Number(id), () => {
         console.log('realtime change');
@@ -55,10 +69,16 @@ export class SurveyDetail implements OnInit, OnDestroy {
     }
   }
 
-  toggleOption(id: number) {
-    this.selectedIds.update((ids) =>
-      ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id],
-    );
+  // Mehrfachauswahl: an/aus. Einzelauswahl: andere Antworten derselben Frage abwaehlen
+  toggleOption(id: number, question: Question) {
+    if (question.allow_multiple) {
+      this.selectedIds.update((ids) =>
+        ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id],
+      );
+    } else {
+      const otherIds = this.optionsFor(question.id).map((option) => option.id);
+      this.selectedIds.update((ids) => [...ids.filter((i) => !otherIds.includes(i)), id]);
+    }
     console.log('selected', this.selectedIds());
   }
 

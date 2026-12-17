@@ -1,0 +1,13 @@
+import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+@Component({
+  imports: [RouterLink],
+  selector: 'app-header',
+  styleUrl: './header.scss',
+  templateUrl: './header.html',
+})
+export class Header {
+  // 'dark': Startseite (lila Grund), 'light': Detailseite (heller Grund, Button rechts)
+  theme = input<'dark' | 'light'>('dark');
+}

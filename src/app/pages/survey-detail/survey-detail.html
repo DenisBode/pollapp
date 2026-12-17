@@ -1,3 +1,5 @@
+<app-header theme="light" />
+
 <div class="detail">
   <section class="survey">
     @if (dbService.currentSurvey(); as survey) {
@@ -15,28 +17,39 @@
       @if (survey.description) {
         <p class="description">{{ survey.description }}</p>
       }
-
-      <h2 class="question">{{ survey.question }}</h2>
     }
 
+    <div class="questions">
+      @for (question of questions(); track question.id) {
+        <div class="question-block">
+          <h2 class="question">{{ question.text }}</h2>
+
+          @if (!isFinished()) {
+            @if (question.allow_multiple) {
+              <p class="hint">More than one answer is possible.</p>
+            }
+
+            <div class="answers">
+              @for (option of optionsFor(question.id); track option.id) {
+                <label class="answer">
+                  <input
+                    class="answer-input"
+                    [type]="question.allow_multiple ? 'checkbox' : 'radio'"
+                    [name]="'question-' + question.id"
+                    [checked]="selectedIds().includes(option.id)"
+                    (change)="toggleOption(option.id, question)"
+                  />
+                  <span class="answer-letter">{{ letter($index) }}.</span>
+                  <span class="answer-text">{{ option.text }}</span>
+                </label>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+
     @if (!isFinished()) {
-      <p class="hint">More than one answer is possible.</p>
-
-      <div class="answers">
-        @for (option of options(); track option.id) {
-          <label class="answer">
-            <input
-              class="answer-input"
-              type="checkbox"
-              [checked]="selectedIds().includes(option.id)"
-              (change)="toggleOption(option.id)"
-            />
-            <span class="answer-letter">{{ letter($index) }}.</span>
-            <span class="answer-text">{{ option.text }}</span>
-          </label>
-        }
-      </div>
-
       <button
         class="btn-complete"
         type="button"
@@ -54,16 +67,18 @@
     @if (totalVotes() === 0) {
       <p class="results-empty">There are no answers yet.</p>
     } @else {
-      @if (dbService.currentSurvey()?.question) {
-        <h3 class="results-question">{{ dbService.currentSurvey()?.question }}</h3>
-      }
-      @for (option of options(); track option.id) {
-        <div class="result-row">
-          <span class="result-letter">{{ letter($index) }}</span>
-          <div class="bar">
-            <div class="bar-fill" [style.width.%]="percent(option.votes)"></div>
-          </div>
-          <span class="result-percent">{{ percent(option.votes) }}%</span>
+      @for (question of questions(); track question.id) {
+        <div class="results-block">
+          <h3 class="results-question">{{ question.text }}</h3>
+          @for (option of optionsFor(question.id); track option.id) {
+            <div class="result-row">
+              <span class="result-letter">{{ letter($index) }}</span>
+              <div class="bar">
+                <div class="bar-fill" [style.width.%]="percent(option)"></div>
+              </div>
+              <span class="result-percent">{{ percent(option) }}%</span>
+            </div>
+          }
         </div>
       }
     }
