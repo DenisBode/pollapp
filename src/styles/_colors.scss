@@ -1,0 +1,22 @@
+// Farben aus Figma "Poll-App-Design" (Seite "Design")
+
+// Figma-Farbstile
+$primary-purple: #35273a;   // Haupttext, Rahmen, Icons
+$primary-orange: #ffb770;   // Buttons, Akzente
+$secondary-orange: #ffcfa1; // Hover, Flaechen
+$bg-card: #faf5fe;          // Karten-Hintergrund
+
+// Weitere verwendete Farben (ohne Figma-Stil)
+$white: #ffffff;
+$off-white: #fefdff;        // Input-Felder, Text auf dunklem Grund
+$text-dark: #221227;        // Ueberschriften, Labels, Status
+$headline-orange: #ee9236;  // Hervorgehobene Headlines
+$percent-orange: #d79451;   // Prozentwerte in der Auswertung
+$orange-light: #fee9d4;     // Overlay, Filter-Button, Draft-Zustand
+$purple-light: #f4e9fb;     // Hover / on press
+$grey-light: #ededed;       // Balken-Hintergrund der Auswertung
+
+// Transparente Varianten
+$overlay-purple: rgba(142, 112, 153, 0.16); // #8e7099 @16% (auch 10%)
+$primary-orange-30: rgba(255, 183, 112, 0.3);
+$shadow-purple-30: rgba(41, 6, 87, 0.3);    // #290657 @30%
