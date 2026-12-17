@@ -1,0 +1,100 @@
+@use '../../../styles/colors' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 1042px;
+  margin: 0 auto;
+}
+
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.highlights-title {
+  font-family: 'Nerko One', cursive;
+  font-size: 72px;
+  font-weight: 400;
+  color: $primary-orange;
+}
+
+.soon {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.soon-title {
+  font-size: 32px;
+  font-weight: 500;
+}
+
+.soon-cards {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  padding: 0 10px;
+}
+
+.surveys {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.tab {
+  padding: 2px 10px;
+  border: none;
+  border-radius: 20px;
+  background-color: $orange-light;
+  color: $primary-purple;
+  font-family: 'Nokora', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.tab-active {
+  background-color: $primary-orange;
+}
+
+.category-select {
+  width: 206px;
+  height: 32px;
+  padding: 4px 34px 4px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="15" height="8" viewBox="0 0 15 8"><path d="M0 0h15L7.5 8z" fill="white"/></svg>') no-repeat right 10px center;
+  color: $white;
+  font-size: 18px;
+  font-weight: 700;
+  appearance: none;
+  cursor: pointer;
+
+  option {
+    color: $text-dark;
+    font-weight: 500;
+  }
+}
+
+.survey-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}

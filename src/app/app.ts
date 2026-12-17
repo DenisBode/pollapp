@@ -1,11 +1,11 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Supabase } from './service/supabase';
-import { SurveyCard } from './components/survey-card/survey-card';
 import { SurveyList } from './components/survey-list/survey-list';
+import { Hero } from './components/hero/hero';
 
 @Component({
-  imports: [RouterOutlet, SurveyCard, SurveyList],
+  imports: [RouterOutlet, SurveyList, Hero],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

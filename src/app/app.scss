@@ -1,0 +1,33 @@
+@use '../styles/colors' as *;
+
+.header,
+.main {
+  max-width: 1218px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding-top: 39px;
+}
+
+.header-icon {
+  width: 69px;
+  height: 50px;
+}
+
+.header-title {
+  font-family: 'Nerko One', cursive;
+  font-size: 26px;
+  line-height: 32px;
+  color: $primary-orange;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 90px;
+  padding: 92px 0 166px;
+}

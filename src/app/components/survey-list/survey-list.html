@@ -1,22 +1,54 @@
-<button (click)="activeTab.set('running')">Laufende Umfragen</button>
-<button (click)="activeTab.set('finished')">Abgeschlossene Umfragen</button>
+<section class="highlights">
+  <h2 class="highlights-title">Your surveys</h2>
 
-<select (change)="setCategory($any($event.target).value)">
-  <option value="all" [selected]="selectedCategory()[activeTab()] === 'all'">Alle</option>
-  @for (category of categories; track category) {
-    <option [value]="category" [selected]="selectedCategory()[activeTab()] === category">
-      {{ category }}
-    </option>
+  @if (endingSoon().length > 0) {
+    <div class="soon">
+      <h3 class="soon-title">Ending soon surveys</h3>
+      <div class="soon-cards">
+        @for (survey of endingSoon(); track survey.id) {
+          <app-survey-card [survey]="survey" variant="soon" />
+        }
+      </div>
+    </div>
   }
-</select>
+</section>
 
-@for (survey of visibleSurveys(); track survey.id) {
-  <app-survey-card [survey]="survey" />
-}
+<section class="surveys">
+  <div class="filters">
+    <div class="tabs">
+      <button
+        class="tab"
+        type="button"
+        [class.tab-active]="activeTab() === 'running'"
+        (click)="activeTab.set('running')"
+      >
+        Active survey
+      </button>
+      <button
+        class="tab"
+        type="button"
+        [class.tab-active]="activeTab() === 'finished'"
+        (click)="activeTab.set('finished')"
+      >
+        Past survey
+      </button>
+    </div>
 
-@if (endingSoon().length > 0) {
-  <h2>Bald endende Umfragen</h2>
-  @for (survey of endingSoon(); track survey.id) {
-    <app-survey-card [survey]="survey" />
-  }
-}
+    <select class="category-select" (change)="setCategory($any($event.target).value)">
+      <option value="all" [selected]="selectedCategory()[activeTab()] === 'all'">
+        Sort by categories
+      </option>
+      @for (category of categories; track category) {
+        <option [value]="category" [selected]="selectedCategory()[activeTab()] === category">
+          {{ category }}
+        </option>
+      }
+    </select>
+  </div>
+
+  <div class="survey-grid">
+    @for (survey of visibleSurveys(); track survey.id) {
+      <app-survey-card [survey]="survey" />
+    }
+  </div>
+</section>
