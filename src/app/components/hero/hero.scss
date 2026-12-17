@@ -1,7 +1,9 @@
 @use '../../../styles/colors' as *;
 @use '../../../styles/interactions' as *;
 
-$hover-duration: 0.25s;
+// Hover der Illustration: Teile gleiten mit leichtem Nachfedern an ihre Hover-Position
+$move-duration: 0.5s; // Figma: 0.25s
+$move-easing: cubic-bezier(0.34, 1.56, 0.64, 1); // federt kurz ueber das Ziel hinaus
 
 .hero {
   display: flex;
@@ -45,28 +47,34 @@ $hover-duration: 0.25s;
   @include primary-button-icon;
 }
 
-// Illustration: alle Teile liegen absolut im 426 x 420 Container (Werte aus Figma)
+// Illustration: Handy + 4 Einzelteile, absolut im 426 x 420 Container (Werte aus Figma)
 .visual {
   position: relative;
   flex-shrink: 0;
   width: 426px;
   height: 420px;
-
-  img {
-    position: absolute;
-    transform-origin: top left;
-  }
 }
 
 .visual-phone {
+  position: absolute;
   top: 0;
   left: 0;
+  z-index: 1;
   width: 420px;
 }
 
+.visual-part {
+  position: absolute;
+  z-index: 2;
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+// Ruheposition (Figma Variante 1)
 .visual-check {
   top: 258px;
   left: 277px;
+  z-index: 0; // liegt halb hinter dem Handy
   width: 80px;
 }
 
@@ -88,44 +96,54 @@ $hover-duration: 0.25s;
   width: 75px;
 }
 
-.visual:hover {
-  .visual-bubble {
-    animation: bubble-out $hover-duration ease-in-out forwards;
+// Bewegung nur mit Maus und wenn das System Animationen erlaubt.
+// Transitions statt Keyframes: beim Verlassen gleitet alles weich zurueck.
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .visual-part {
+    transition: transform $move-duration $move-easing;
   }
 
-  .visual-check {
-    animation: check-out $hover-duration ease-in-out forwards;
+  // leicht versetzt nacheinander
+  .visual-bubble {
+    transition-delay: 0.05s;
   }
 
   .visual-question {
-    animation: question-move $hover-duration ease-in-out forwards;
+    transition-delay: 0.1s;
   }
 
   .visual-star {
-    animation: star-move $hover-duration ease-in-out forwards;
+    transition-delay: 0.15s;
   }
-}
 
-@keyframes bubble-out {
-  to {
-    transform: translate(-62px, -38px) scale(1.65);
+  // Zurueck: Haken sofort wieder hinter das Handy
+  .visual-check {
+    transition:
+      transform $move-duration $move-easing,
+      z-index 0s;
   }
-}
 
-@keyframes check-out {
-  to {
-    transform: translate(49px, -3px) scale(1.18);
-  }
-}
+  // Hover-Position (Figma Variante 2)
+  .visual:hover {
+    .visual-check {
+      z-index: 2;
+      transform: translate(49px, -3px) scale(1.18);
+      // erst nach vorne, wenn er neben dem Handy ist
+      transition:
+        transform $move-duration $move-easing,
+        z-index 0s ($move-duration * 0.4);
+    }
 
-@keyframes question-move {
-  to {
-    transform: translate(-6px, -2px);
-  }
-}
+    .visual-bubble {
+      transform: translate(-62px, -38px) scale(1.65);
+    }
 
-@keyframes star-move {
-  to {
-    transform: translate(-11px, 2px);
+    .visual-question {
+      transform: translate(-6px, -2px);
+    }
+
+    .visual-star {
+      transform: translate(-11px, 2px);
+    }
   }
 }
