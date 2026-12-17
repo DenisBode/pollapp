@@ -8,22 +8,40 @@ export class Supabase {
   private supabase: SupabaseClient = createClient(environment.supabaseUrl, environment.supabaseKey);
 
   surveys = signal<Survey[]>([]);
+  surveysLoading = signal(false);
+  surveysError = signal(false);
 
   async getSurveys() {
-    const { data: surveys } = await this.supabase.from('surveys').select('*');
-    if (!surveys) return;
+    this.surveysLoading.set(true);
+    this.surveysError.set(false);
+    const { data: surveys, error } = await this.supabase.from('surveys').select('*');
+    this.surveysLoading.set(false);
+    if (error || !surveys) {
+      console.error('getSurveys', error);
+      this.surveysError.set(true);
+      return;
+    }
     this.surveys.set(surveys);
   }
 
   currentSurvey = signal<Survey | null>(null);
+  detailLoading = signal(false);
+  detailError = signal(false);
 
+  // Keine gefundene Umfrage: currentSurvey bleibt null (-> "Survey not found.")
   async getSurveyById(id: number) {
-    const { data: surveys } = await this.supabase.from('surveys').select('*').eq('id', id);
-    if (!surveys || surveys.length === 0) {
-      this.currentSurvey.set(null);
+    this.currentSurvey.set(null);
+    this.detailError.set(false);
+    if (!Number.isInteger(id)) return;
+    this.detailLoading.set(true);
+    const { data: surveys, error } = await this.supabase.from('surveys').select('*').eq('id', id);
+    this.detailLoading.set(false);
+    if (error) {
+      console.error('getSurveyById', error);
+      this.detailError.set(true);
       return;
     }
-    this.currentSurvey.set(surveys[0]);
+    this.currentSurvey.set(surveys?.[0] ?? null);
   }
 
   // Speichert Umfrage, dann jede Frage (in Reihenfolge) und deren Antworten
@@ -70,7 +88,10 @@ export class Supabase {
       .select('*')
       .eq('survey_id', surveyId)
       .order('position');
-    if (error) console.error('getQuestions', error);
+    if (error) {
+      console.error('getQuestions', error);
+      this.detailError.set(true);
+    }
     return data ?? [];
   }
 
@@ -81,6 +102,7 @@ export class Supabase {
       .eq('survey_id', surveyId)
       .order('id');
     console.log('options', data, error);
+    if (error) this.detailError.set(true);
     return data ?? [];
   }
 

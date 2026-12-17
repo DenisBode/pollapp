@@ -14,9 +14,21 @@
     <div class="panel-col">
       <div class="field field-title">
         <label class="field-label" for="title">Survey name</label>
-        <input class="field-input" id="title" type="text" [formControl]="title" />
+        <div class="input-row">
+          <input class="field-input" id="title" type="text" [formControl]="title" />
+          <button
+            class="btn-trash"
+            type="button"
+            aria-label="Clear survey name"
+            (click)="clearField(title)"
+          ></button>
+        </div>
         @if (title.invalid && title.touched) {
-          <span class="error">Please enter a survey name.</span>
+          @if (title.hasError('maxlength')) {
+            <span class="error">Survey name can have at most {{ maxTitle }} characters.</span>
+          } @else {
+            <span class="error">Please enter a survey name.</span>
+          }
         }
       </div>
 
@@ -25,7 +37,24 @@
           <label class="field-label" for="endDate">
             Set end date <span class="field-optional">(optional)</span>
           </label>
-          <input class="field-input field-date" id="endDate" type="date" [formControl]="endDate" />
+          <div class="input-row">
+            <input
+              class="field-input field-date"
+              id="endDate"
+              type="date"
+              [min]="today"
+              [formControl]="endDate"
+            />
+            <button
+              class="btn-trash"
+              type="button"
+              aria-label="Clear end date"
+              (click)="clearField(endDate)"
+            ></button>
+          </div>
+          @if (endDate.invalid && endDate.touched) {
+            <span class="error">End date must not be in the past.</span>
+          }
         </div>
 
         <div class="field field-category">
@@ -56,7 +85,11 @@
             </div>
             <input class="field-input" id="question{{ qi }}" type="text" [formControl]="question.text" />
             @if (question.text.invalid && question.text.touched) {
-              <span class="error">Please enter a question.</span>
+              @if (question.text.hasError('maxlength')) {
+                <span class="error">A question can have at most {{ maxQuestion }} characters.</span>
+              } @else {
+                <span class="error">Please enter a question.</span>
+              }
             }
           </div>
 
@@ -72,17 +105,23 @@
               <div class="answer-row">
                 <label class="answer-letter" for="answer{{ qi }}-{{ ai }}">{{ letter(ai) }}.</label>
                 <input class="field-input" id="answer{{ qi }}-{{ ai }}" type="text" [formControl]="answer" />
-                @if (question.answers.length > minAnswers) {
-                  <button
-                    class="btn-trash"
-                    type="button"
-                    aria-label="Remove answer"
-                    (click)="removeAnswer(question, ai)"
-                  ></button>
-                }
+                <button
+                  class="btn-trash"
+                  type="button"
+                  [attr.aria-label]="
+                    (question.answers.length > minAnswers ? 'Remove answer ' : 'Clear answer ') + letter(ai)
+                  "
+                  (click)="removeAnswer(question, ai)"
+                ></button>
               </div>
               @if (answer.invalid && answer.touched) {
-                <span class="error error-answer">Please enter answer {{ letter(ai) }}.</span>
+                @if (answer.hasError('maxlength')) {
+                  <span class="error error-answer">
+                    Answer {{ letter(ai) }} can have at most {{ maxAnswer }} characters.
+                  </span>
+                } @else {
+                  <span class="error error-answer">Please enter answer {{ letter(ai) }}.</span>
+                }
               }
             }
 
@@ -102,7 +141,18 @@
         <label class="field-label" for="description">
           Describing text <span class="field-optional">(optional)</span>
         </label>
-        <textarea class="field-input field-textarea" id="description" [formControl]="description"></textarea>
+        <div class="input-row input-row-top">
+          <textarea class="field-input field-textarea" id="description" [formControl]="description"></textarea>
+          <button
+            class="btn-trash"
+            type="button"
+            aria-label="Clear description"
+            (click)="clearField(description)"
+          ></button>
+        </div>
+        @if (description.invalid && description.touched) {
+          <span class="error">The description can have at most {{ maxDescription }} characters.</span>
+        }
       </div>
 
       @if (questions.length < maxQuestions) {

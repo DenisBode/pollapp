@@ -1,103 +1,117 @@
 <app-header theme="light" />
 
 <div class="detail">
-  <section class="survey">
-    @if (dbService.currentSurvey(); as survey) {
-      <div class="survey-head">
-        <span class="badge">Published</span>
-        <a class="btn-close" routerLink="/" aria-label="Close survey">
-          <img src="img/close.svg" alt="" />
-        </a>
-      </div>
-
-      <div class="meta">
-        @if (survey.end_date) {
-          <span class="meta-date">Ends on {{ survey.end_date | date: 'dd.MM.yyyy' }}</span>
-        }
-        <span class="meta-category">Category: {{ survey.category }}</span>
-      </div>
-
-      <h1 class="title">{{ survey.title }}</h1>
-
-      @if (survey.description) {
-        <p class="description">{{ survey.description }}</p>
-      }
-    }
-
-    <div class="questions">
-      @for (question of questions(); track question.id) {
-        <div class="question-block">
-          <h2 class="question">{{ question.text }}</h2>
-
-          @if (!isFinished()) {
-            @if (question.allow_multiple) {
-              <p class="hint">More than one answer is possible.</p>
-            }
-
-            <div class="answers">
-              @for (option of optionsFor(question.id); track option.id) {
-                <label class="answer">
-                  <input
-                    class="answer-input"
-                    [type]="question.allow_multiple ? 'checkbox' : 'radio'"
-                    [name]="'question-' + question.id"
-                    [checked]="selectedIds().includes(option.id)"
-                    (change)="toggleOption(option.id, question)"
-                  />
-                  <span class="answer-letter">{{ letter($index) }}.</span>
-                  <span class="answer-text">{{ option.text }}</span>
-                </label>
-              }
-            </div>
-          }
-        </div>
-      }
+  @if (dbService.detailLoading()) {
+    <p class="state">Loading…</p>
+  } @else if (dbService.detailError()) {
+    <div class="state">
+      <p class="state-error">Could not load survey.</p>
+      <button class="btn-retry" type="button" (click)="loadSurvey()">Try again</button>
     </div>
+  } @else if (!dbService.currentSurvey()) {
+    <div class="state">
+      <p class="state-error">Survey not found.</p>
+      <a class="btn-retry" routerLink="/">Back to start page</a>
+    </div>
+  } @else {
+    <section class="survey">
+      @if (dbService.currentSurvey(); as survey) {
+        <div class="survey-head">
+          <span class="badge">Published</span>
+          <a class="btn-close" routerLink="/" aria-label="Close survey">
+            <img src="img/close.svg" alt="" />
+          </a>
+        </div>
 
-    @if (!isFinished()) {
-      <button
-        class="btn-complete"
-        type="button"
-        [disabled]="selectedIds().length === 0"
-        (click)="completeSurvey()"
-      >
-        Complete survey
-      </button>
-    }
-  </section>
+        <div class="meta">
+          @if (survey.end_date) {
+            <span class="meta-date">Ends on {{ survey.end_date | date: 'dd.MM.yyyy' }}</span>
+          }
+          <span class="meta-category">Category: {{ survey.category }}</span>
+        </div>
 
-  <section class="results" [class.results-collapsed]="!showResults()">
-    <button
-      class="results-toggle"
-      type="button"
-      [attr.aria-expanded]="showResults()"
-      (click)="showResults.set(!showResults())"
-    >
-      {{ showResults() ? 'Close results' : 'Show results' }}
-      <span class="results-arrow"></span>
-    </button>
+        <h1 class="title">{{ survey.title }}</h1>
 
-    <div class="results-body">
-      <h2 class="results-title">Survey results <span class="results-live">LIVE</span></h2>
+        @if (survey.description) {
+          <p class="description">{{ survey.description }}</p>
+        }
+      }
 
-      @if (totalVotes() === 0) {
-        <p class="results-empty">There are no answers yet.</p>
-      } @else {
+      <div class="questions">
         @for (question of questions(); track question.id) {
-          <div class="results-block">
-            <h3 class="results-question">{{ question.text }}</h3>
-            @for (option of optionsFor(question.id); track option.id) {
-              <div class="result-row">
-                <span class="result-letter">{{ letter($index) }}</span>
-                <div class="bar">
-                  <div class="bar-fill" [style.width.%]="percent(option)"></div>
-                </div>
-                <span class="result-percent">{{ percent(option) }}%</span>
+          <div class="question-block">
+            <h2 class="question">{{ question.text }}</h2>
+
+            @if (!isFinished()) {
+              @if (question.allow_multiple) {
+                <p class="hint">More than one answer is possible.</p>
+              }
+
+              <div class="answers">
+                @for (option of optionsFor(question.id); track option.id) {
+                  <label class="answer">
+                    <input
+                      class="answer-input"
+                      [type]="question.allow_multiple ? 'checkbox' : 'radio'"
+                      [name]="'question-' + question.id"
+                      [checked]="selectedIds().includes(option.id)"
+                      (change)="toggleOption(option.id, question)"
+                    />
+                    <span class="answer-letter">{{ letter($index) }}.</span>
+                    <span class="answer-text">{{ option.text }}</span>
+                  </label>
+                }
               </div>
             }
           </div>
         }
+      </div>
+
+      @if (!isFinished()) {
+        <button
+          class="btn-complete"
+          type="button"
+          [disabled]="selectedIds().length === 0"
+          (click)="completeSurvey()"
+        >
+          Complete survey
+        </button>
       }
-    </div>
-  </section>
+    </section>
+
+    <section class="results" [class.results-collapsed]="!showResults()">
+      <button
+        class="results-toggle"
+        type="button"
+        [attr.aria-expanded]="showResults()"
+        (click)="showResults.set(!showResults())"
+      >
+        {{ showResults() ? 'Close results' : 'Show results' }}
+        <span class="results-arrow"></span>
+      </button>
+
+      <div class="results-body">
+        <h2 class="results-title">Survey results <span class="results-live">LIVE</span></h2>
+
+        @if (totalVotes() === 0) {
+          <p class="results-empty">There are no answers yet.</p>
+        } @else {
+          @for (question of questions(); track question.id) {
+            <div class="results-block">
+              <h3 class="results-question">{{ question.text }}</h3>
+              @for (option of optionsFor(question.id); track option.id) {
+                <div class="result-row">
+                  <span class="result-letter">{{ letter($index) }}</span>
+                  <div class="bar">
+                    <div class="bar-fill" [style.width.%]="percent(option)"></div>
+                  </div>
+                  <span class="result-percent">{{ percent(option) }}%</span>
+                </div>
+              }
+            </div>
+          }
+        }
+      </div>
+    </section>
+  }
 </div>

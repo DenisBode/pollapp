@@ -148,3 +148,32 @@
     grid-template-columns: 1fr;
   }
 }
+
+// Lade-, Fehler- und Leerzustand (nicht in Figma, schlicht gehalten)
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  color: $white;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.state-error {
+  color: $error;
+}
+
+.btn-retry {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 10px;
+  background-color: $primary-orange-30;
+  color: $white;
+  font-family: 'Nokora', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  @include hover-secondary-button;
+  @include touch-target;
+}

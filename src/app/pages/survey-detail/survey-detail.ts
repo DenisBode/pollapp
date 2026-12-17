@@ -50,19 +50,26 @@ export class SurveyDetail implements OnInit, OnDestroy {
     return String.fromCharCode(65 + i);
   }
 
+  private surveyId = Number(this.route.snapshot.paramMap.get('id'));
+
   ngOnInit() {
-    const id = this.route.snapshot.paramMap.get('id');
-    if (id) {
-      this.dbService.getSurveyById(Number(id));
-      this.dbService.getQuestionsBySurveyId(Number(id)).then((questions) => this.questions.set(questions));
-      this.dbService.getOptionsBySurveyId(Number(id)).then((options) => this.options.set(options));
-      this.optionsChannel = this.dbService.subscribeToOptions(Number(id), () => {
+    this.loadSurvey();
+    if (Number.isInteger(this.surveyId)) {
+      this.optionsChannel = this.dbService.subscribeToOptions(this.surveyId, () => {
         console.log('realtime change');
         this.dbService
-          .getOptionsBySurveyId(Number(id))
+          .getOptionsBySurveyId(this.surveyId)
           .then((options) => this.options.set(options));
       });
     }
+  }
+
+  // Laedt Umfrage, Fragen und Antworten (auch fuer "Try again" nach einem Fehler)
+  async loadSurvey() {
+    await this.dbService.getSurveyById(this.surveyId);
+    if (!this.dbService.currentSurvey()) return;
+    this.questions.set(await this.dbService.getQuestionsBySurveyId(this.surveyId));
+    this.options.set(await this.dbService.getOptionsBySurveyId(this.surveyId));
   }
 
   ngOnDestroy() {
@@ -90,8 +97,7 @@ export class SurveyDetail implements OnInit, OnDestroy {
     for (const option of chosen) {
       await this.dbService.addVote(option.id, option.votes);
     }
-    const surveyId = Number(this.route.snapshot.paramMap.get('id'));
-    this.options.set(await this.dbService.getOptionsBySurveyId(surveyId));
+    this.options.set(await this.dbService.getOptionsBySurveyId(this.surveyId));
     this.selectedIds.set([]);
   }
 }

@@ -46,9 +46,20 @@
     </select>
   </div>
 
-  <div class="survey-grid">
-    @for (survey of visibleSurveys(); track survey.id) {
-      <app-survey-card [survey]="survey" />
-    }
-  </div>
+  @if (dbService.surveysLoading()) {
+    <p class="state">Loading…</p>
+  } @else if (dbService.surveysError()) {
+    <div class="state">
+      <p class="state-error">Could not load surveys.</p>
+      <button class="btn-retry" type="button" (click)="dbService.getSurveys()">Try again</button>
+    </div>
+  } @else if (visibleSurveys().length === 0) {
+    <p class="state">No surveys yet.</p>
+  } @else {
+    <div class="survey-grid">
+      @for (survey of visibleSurveys(); track survey.id) {
+        <app-survey-card [survey]="survey" />
+      }
+    </div>
+  }
 </section>

@@ -339,3 +339,32 @@
   font-size: 14px;
   font-weight: 700; // Figma: ExtraBold 800, lokal noch nicht eingebunden
 }
+
+// Lade-, Fehler- und "nicht gefunden"-Zustand (nicht in Figma, schlicht gehalten)
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  color: $text-dark;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.state-error {
+  color: $error-dark; // $error ist auf hellem Grund zu schwach lesbar
+}
+
+.btn-retry {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 10px;
+  background-color: $primary-orange-30;
+  color: $primary-purple;
+  font-family: 'Nokora', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  @include hover-secondary-button;
+}

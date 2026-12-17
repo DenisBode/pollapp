@@ -101,17 +101,23 @@
   }
 }
 
-// Helles Panel mit zwei Spalten
+// Helles Panel mit zwei Spalten (Desktop als Grid wie im Figma-Screenshot):
+// links Name, Datum/Kategorie, Fragen; rechts Beschreibung und "Add next question"
 .panel {
-  display: flex;
-  gap: 104px; // geschaetzt
-  padding: 48px 64px 64px 32px; // geschaetzt
+  display: grid;
+  grid-template-columns: 464px 1fr; // geschaetzt
+  align-items: start;
+  column-gap: 64px; // geschaetzt
+  row-gap: 16px;
+  padding: 48px 40px 64px 32px; // geschaetzt
   border-radius: 0 80px 0 0; // geschaetzt
   background-color: $overlay-purple;
 
   // Figma mobil: eine Spalte, Reihenfolge Name, Kategorie, Datum, Beschreibung, Fragen
   @include respond-to(lg) {
+    display: flex;
     flex-direction: column;
+    align-items: stretch;
     gap: 16px;
     padding: 32px 24px;
   }
@@ -122,9 +128,12 @@
   }
 }
 
-// Spalten aufloesen, damit "order" die Felder neu sortieren kann
-// (.panel davor, damit die Regel staerker ist als .panel-col / .field-row weiter unten)
-.panel .panel-col,
+// Spalten-Wrapper aufloesen: Felder liegen direkt im Grid (Desktop)
+// bzw. werden per "order" neu sortiert (mobil)
+.panel .panel-col {
+  display: contents;
+}
+
 .panel .field-row {
   @include respond-to(lg) {
     display: contents;
@@ -132,39 +141,60 @@
 }
 
 .field-title {
-  order: 1;
-}
-
-.field-category {
-  order: 2;
-}
-
-.field-enddate {
-  order: 3;
-}
-
-.field-description {
-  order: 4;
-}
-
-.question-block {
-  order: 5;
-}
-
-.panel .btn-next-question,
-.panel .question-limit {
-  order: 6;
+  grid-column: 1;
+  grid-row: 1;
 
   @include respond-to(lg) {
-    align-self: center;
+    order: 1;
   }
 }
 
-.panel-col {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 460px;
+.field-row {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.field-category {
+  @include respond-to(lg) {
+    order: 2;
+  }
+}
+
+.field-enddate {
+  @include respond-to(lg) {
+    order: 3;
+  }
+}
+
+// Beschreibung rechts, so hoch wie Name + Datum zusammen
+.field-description {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+
+  @include respond-to(lg) {
+    order: 4;
+  }
+}
+
+.question-block {
+  grid-column: 1;
+
+  @include respond-to(lg) {
+    order: 5;
+  }
+}
+
+// "Add next question" rechts auf Hoehe der ersten Frage
+.panel .btn-next-question,
+.panel .question-limit {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: start;
+
+  @include respond-to(lg) {
+    order: 6;
+    align-self: center;
+  }
 }
 
 .field {
@@ -173,10 +203,39 @@
   gap: 4px;
 }
 
+// Datum links, "Choose category" rechts daneben auf Hoehe des Labels
 .field-row {
   display: flex;
-  align-items: flex-end;
-  gap: 48px;
+  align-items: flex-start;
+  gap: 16px; // geschaetzt
+}
+
+// Eingabefeld mit Papierkorb rechts daneben (Name, Datum, Beschreibung)
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .field-input {
+    flex: 0 1 429px;
+    min-width: 0;
+  }
+
+  .field-date {
+    flex-basis: 222px;
+  }
+
+  .field-textarea {
+    flex-basis: 417px;
+
+    @include respond-to(lg) {
+      flex-grow: 1;
+    }
+  }
+}
+
+.input-row-top {
+  align-items: flex-start;
 }
 
 // Fragenblock: Frage + Antworten
@@ -329,16 +388,22 @@
 // Dropdown wie "Sort by categories" auf der Startseite
 .category-select {
   align-self: flex-start;
+  margin-top: -6px; // Text auf Hoehe des Labels "Set end date" (geschaetzt)
   height: 32px;
-  padding: 4px 34px 4px 10px;
+  padding: 4px 28px 4px 10px;
+  field-sizing: content; // so breit wie der gewaehlte Text, Pfeil direkt dahinter (Chrome/Edge)
   border: none;
   border-radius: 6px;
-  background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="15" height="8" viewBox="0 0 15 8"><path d="M0 0h15L7.5 8z" fill="white"/></svg>') no-repeat right 10px center;
+  background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="15" height="8" viewBox="0 0 15 8"><path d="M0 0h15L7.5 8z" fill="white"/></svg>') no-repeat right 6px center;
   color: $white;
   font-size: 16px;
   font-weight: 700;
   appearance: none;
   cursor: pointer;
+
+  @include respond-to(lg) {
+    margin-top: 0;
+  }
 
   option {
     color: $text-dark;
@@ -361,8 +426,9 @@
   width: 100%;
   max-width: 429px;
 
+  // Input fuellt die Zeile, Papierkorb endet buendig mit dem Papierkorb der Frage
   .field-input {
-    flex: 0 1 363px; // geschaetzt, darf schrumpfen
+    flex: 1 1 auto;
     min-width: 0;
   }
 }
