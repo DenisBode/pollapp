@@ -5,11 +5,17 @@
     <option [value]="item">{{ item }}</option>
   }
 </select>
+@if (category.invalid && category.touched) {
+  <span class="error">Please choose a category.</span>
+}
 <p>{{ category.value }}</p>
 <p>{{ category.valid }}</p>
 
 <label for="title">Survey name: </label>
 <input id="title" type="text" [formControl]="title" />
+@if (title.invalid && title.touched) {
+  <span class="error">Please enter a survey name.</span>
+}
 <p>{{ title.value }}</p>
 <p>{{ title.valid }}</p>
 
@@ -25,12 +31,18 @@
 
 <label for="question">Question: </label>
 <input id="question" type="text" [formControl]="question" />
+@if (question.invalid && question.touched) {
+  <span class="error">Please enter a question.</span>
+}
 <p>{{ question.value }}</p>
 <p>{{ question.valid }}</p>
 
 @for (answer of answers; track answer) {
   <label for="answer{{ $index }}">Answer {{ letter($index) }}</label>
   <input id="answer{{ $index }}" type="text" [formControl]="answer" />
+  @if (answer.invalid && answer.touched) {
+    <span class="error">Please enter answer {{ letter($index) }}.</span>
+  }
   @if (answers.length > minAnswers) {
     <button type="button" (click)="removeAnswer($index)">Remove</button>
   }
