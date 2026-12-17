@@ -25,4 +25,16 @@ export class Supabase {
     }
     this.currentSurvey.set(surveys[0]);
   }
+
+  // Gibt die id der neuen Umfrage zurueck, bei Fehler null
+  async createSurvey(survey: Partial<Survey>, answers: string[]): Promise<number | null> {
+    const { data, error } = await this.supabase.from('surveys').insert(survey).select().single();
+    console.log(data, error);
+    if (error) return null;
+
+    const rows = answers.map((text) => ({ survey_id: data.id, text }));
+    const { error: optionsError } = await this.supabase.from('options').insert(rows);
+    if (optionsError) console.error(optionsError);
+    return data.id;
+  }
 }
