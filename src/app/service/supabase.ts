@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { environment } from '../../environments/environment';
-import { Survey } from '../models/survey';
+import { Option, Survey } from '../models/survey';
 
 @Injectable({ providedIn: 'root' })
 export class Supabase {
@@ -26,7 +26,6 @@ export class Supabase {
     this.currentSurvey.set(surveys[0]);
   }
 
-  // Gibt die id der neuen Umfrage zurueck, bei Fehler null
   async createSurvey(survey: Partial<Survey>, answers: string[]): Promise<number | null> {
     const { data, error } = await this.supabase.from('surveys').insert(survey).select().single();
     console.log(data, error);
@@ -36,5 +35,14 @@ export class Supabase {
     const { error: optionsError } = await this.supabase.from('options').insert(rows);
     if (optionsError) console.error(optionsError);
     return data.id;
+  }
+
+  async getOptionsBySurveyId(surveyId: number): Promise<Option[]> {
+    const { data, error } = await this.supabase
+      .from('options')
+      .select('*')
+      .eq('survey_id', surveyId);
+    console.log('options', data, error);
+    return data ?? [];
   }
 }
