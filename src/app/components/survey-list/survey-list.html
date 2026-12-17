@@ -14,7 +14,9 @@
   <app-survey-card [survey]="survey" />
 }
 
-<h1>Bald endende Umfragen</h1>
-@for (survey of endingSoon(); track survey.id) {
-  <app-survey-card [survey]="survey" />
+@if (endingSoon().length > 0) {
+  <h2>Bald endende Umfragen</h2>
+  @for (survey of endingSoon(); track survey.id) {
+    <app-survey-card [survey]="survey" />
+  }
 }
