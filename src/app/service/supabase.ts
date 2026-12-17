@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { createClient, RealtimeChannel, SupabaseClient } from '@supabase/supabase-js';
 import { environment } from '../../environments/environment';
 import { Option, Survey } from '../models/survey';
 
@@ -52,5 +52,23 @@ export class Supabase {
       .update({ votes: currentVotes + 1 })
       .eq('id', optionId);
     if (error) console.log('addVote', error);
+  }
+
+  // Meldet sich bei Aenderungen an den Antworten einer Umfrage an
+  subscribeToOptions(surveyId: number, onChange: () => void): RealtimeChannel {
+    return this.supabase
+      .channel('options-' + surveyId)
+      .on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'options', filter: 'survey_id=eq.' + surveyId },
+        () => onChange(),
+      )
+      .subscribe((status, err) => {
+        console.log('Realtime-Status:', status, err ?? '');
+      });
+  }
+
+  removeChannel(channel: RealtimeChannel) {
+    this.supabase.removeChannel(channel);
   }
 }
