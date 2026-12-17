@@ -43,6 +43,7 @@
 }
 
 <button type="button" [disabled]="!canPublish()" (click)="publish()">Publish</button>
+<button (click)="closed.emit()" type="button">Cancel</button>
 
 @if (showSuccess()) {
   <div class="overlay">

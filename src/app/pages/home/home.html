@@ -3,7 +3,7 @@
   <app-survey-list />
   @if (showCreate()) {
     <div class="overlay">
-      <app-create-survey />
+      <app-create-survey (closed)="showCreate.set(false)" />
     </div>
   }
 </main>

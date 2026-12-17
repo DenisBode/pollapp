@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, output } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CATEGORIES } from '../../constants/categories';
@@ -93,4 +93,6 @@ export class CreateSurvey {
       this.router.navigate(['/survey', this.newSurveyId]);
     }
   }
+
+  closed = output<void>();
 }
