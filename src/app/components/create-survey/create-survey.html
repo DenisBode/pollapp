@@ -1,0 +1,9 @@
+<label for="title">Survey name</label>
+<input id="title" type="text" [formControl]="title" />
+<textarea id="description" type="text" [formControl]="description"></textarea>
+
+<p>{{ title.value }}</p>
+<p>{{ title.valid }}</p>
+
+{{ description.valid }}
+{{ description.value }}
