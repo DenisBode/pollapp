@@ -2,8 +2,11 @@
   <app-hero (openCreate)="showCreate.set(true)" />
   <app-survey-list />
   @if (showCreate()) {
-    <div class="overlay">
-      <app-create-survey (closed)="showCreate.set(false)" />
+    <div class="overlay" (click)="showCreate.set(false)">
+      <app-create-survey
+        (closed)="showCreate.set(false)"
+        (click)="$event.stopPropagation()"
+      />
     </div>
   }
 </main>
