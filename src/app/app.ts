@@ -1,10 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Supabase } from './service/supabase';
-import { JsonPipe } from '@angular/common';
+import { SurveyCard } from './components/survey-card/survey-card';
 
 @Component({
-  imports: [RouterOutlet, JsonPipe],
+  imports: [RouterOutlet, SurveyCard],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

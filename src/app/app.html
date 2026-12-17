@@ -1,3 +1,5 @@
-{{ dbService.surveys() | json }}
+@for (survey of dbService.surveys(); track survey.id) {
+  <app-survey-card [survey]="survey" />
+}
 
 <router-outlet />
