@@ -1,5 +1,7 @@
 <main class="main">
-  <app-hero />
+  <app-hero (openCreate)="showCreate.set(true)" />
   <app-survey-list />
-  <app-create-survey />
+  @if (showCreate()) {
+    <app-create-survey />
+  }
 </main>
