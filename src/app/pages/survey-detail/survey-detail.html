@@ -1,1 +1,3 @@
-<p>survey-detail works!</p>
+@if (dbService.currentSurvey(); as survey) {
+  <h1>{{ survey.title }}</h1>
+}

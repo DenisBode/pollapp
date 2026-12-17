@@ -10,8 +10,19 @@ export class Supabase {
   surveys = signal<Survey[]>([]);
 
   async getSurveys() {
-    let { data: surveys, error } = await this.supabase.from('surveys').select('*');
+    const { data: surveys } = await this.supabase.from('surveys').select('*');
     if (!surveys) return;
     this.surveys.set(surveys);
+  }
+
+  currentSurvey = signal<Survey | null>(null);
+
+  async getSurveyById(id: number) {
+    const { data: surveys } = await this.supabase.from('surveys').select('*').eq('id', id);
+    if (!surveys || surveys.length === 0) {
+      this.currentSurvey.set(null);
+      return;
+    }
+    this.currentSurvey.set(surveys[0]);
   }
 }
