@@ -54,6 +54,9 @@
     @if (totalVotes() === 0) {
       <p class="results-empty">There are no answers yet.</p>
     } @else {
+      @if (dbService.currentSurvey()?.question) {
+        <h3 class="results-question">{{ dbService.currentSurvey()?.question }}</h3>
+      }
       @for (option of options(); track option.id) {
         <div class="result-row">
           <span class="result-letter">{{ letter($index) }}</span>
