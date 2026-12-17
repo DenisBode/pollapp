@@ -4,5 +4,8 @@
 }
 
 @for (option of options(); track option.id) {
-  <p>{{ option.text }}</p>
+  <label>
+    <input type="checkbox" (change)="toggleOption(option.id)" />
+    {{ option.text }}
+  </label>
 }

@@ -13,6 +13,7 @@ export class SurveyDetail {
   private route = inject(ActivatedRoute);
   dbService = inject(Supabase);
   options = signal<Option[]>([]);
+  selectedIds = signal<number[]>([]);
 
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id');
@@ -20,5 +21,10 @@ export class SurveyDetail {
       this.dbService.getSurveyById(Number(id));
       this.dbService.getOptionsBySurveyId(Number(id)).then((options) => this.options.set(options));
     }
+  }
+
+  toggleOption(id: number) {
+    this.selectedIds.update((ids) => (ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id]));
+    console.log('selected', this.selectedIds());
   }
 }
