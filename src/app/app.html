@@ -2,7 +2,7 @@
 <button (click)="activeTab.set('finished')">Abgeschlossene Umfragen</button>
 <p>{{ activeTab() }}</p>
 
-@for (survey of dbService.surveys(); track survey.id) {
+@for (survey of visibleSurveys(); track survey.id) {
   <app-survey-card [survey]="survey" />
 }
 
