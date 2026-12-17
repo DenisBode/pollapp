@@ -45,4 +45,12 @@ export class Supabase {
     console.log('options', data, error);
     return data ?? [];
   }
+
+  async addVote(optionId: number, currentVotes: number) {
+    const { error } = await this.supabase
+      .from('options')
+      .update({ votes: currentVotes + 1 })
+      .eq('id', optionId);
+    if (error) console.log('addVote', error);
+  }
 }
