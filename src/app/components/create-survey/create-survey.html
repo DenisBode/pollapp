@@ -52,9 +52,7 @@
                 type="button"
                 [attr.aria-label]="qi === 0 ? 'Clear question' : 'Delete question'"
                 (click)="deleteQuestion(qi)"
-              >
-                {{ qi === 0 ? 'Clear' : 'Delete' }}
-              </button>
+              ></button>
             </div>
             <input class="field-input" id="question{{ qi }}" type="text" [formControl]="question.text" />
             @if (question.text.invalid && question.text.touched) {
@@ -75,9 +73,12 @@
                 <label class="answer-letter" for="answer{{ qi }}-{{ ai }}">{{ letter(ai) }}.</label>
                 <input class="field-input" id="answer{{ qi }}-{{ ai }}" type="text" [formControl]="answer" />
                 @if (question.answers.length > minAnswers) {
-                  <button class="btn-remove" type="button" (click)="removeAnswer(question, ai)">
-                    Remove
-                  </button>
+                  <button
+                    class="btn-trash"
+                    type="button"
+                    aria-label="Remove answer"
+                    (click)="removeAnswer(question, ai)"
+                  ></button>
                 }
               </div>
               @if (answer.invalid && answer.touched) {

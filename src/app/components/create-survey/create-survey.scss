@@ -109,15 +109,37 @@
   width: 429px;
 }
 
-// Platzhalter, bis das Papierkorb-Icon ("Delete") aus Figma vorliegt
+// Papierkorb laut Figma-Komponente "Delete": 26x26, Icon weiss.
+// Das Icon liegt als Maske, damit es beim Hover die Farbe wechseln kann.
 .btn-trash {
-  padding: 2px 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  padding: 0;
   border: none;
   border-radius: 3px;
   background: none;
-  color: $white;
-  font-size: 12px;
   cursor: pointer;
+
+  &::before {
+    content: '';
+    width: 17px;
+    height: 20px;
+    background-color: $white;
+    mask: url('../../../../public/img/delete.png') no-repeat center / contain;
+  }
+
+  // Figma "hover": Hintergrund Weiss mit $primary-orange 60 %, Icon $primary-purple
+  &:hover {
+    background-color: $delete-hover-bg;
+
+    &::before {
+      background-color: $primary-purple;
+    }
+  }
 }
 
 // "Allow multiple answers." klein rechts neben "Answers"
@@ -254,16 +276,6 @@
   font-weight: 700;
 }
 
-// Platzhalter, bis das Papierkorb-Icon ("Delete") aus Figma vorliegt
-.btn-remove {
-  padding: 2px 6px;
-  border: none;
-  border-radius: 3px;
-  background: none;
-  color: $white;
-  font-size: 12px;
-  cursor: pointer;
-}
 
 // Tertiary Button: unterstrichener Textlink mit Plus
 .btn-add-answer {
