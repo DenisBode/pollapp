@@ -14,6 +14,7 @@ interface QuestionForm {
 
 const MIN_ANSWERS = 2;
 const MAX_ANSWERS = 6;
+const MAX_QUESTIONS = 5;
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -36,6 +37,7 @@ export class CreateSurvey {
   questions: QuestionForm[] = [this.newQuestion()];
 
   maxAnswers = MAX_ANSWERS;
+  maxQuestions = MAX_QUESTIONS;
   minAnswers = MIN_ANSWERS;
 
   letter(i: number) {
@@ -56,6 +58,7 @@ export class CreateSurvey {
   }
 
   addQuestion() {
+    if (this.questions.length >= MAX_QUESTIONS) return;
     this.questions.push(this.newQuestion());
   }
 
@@ -84,6 +87,7 @@ export class CreateSurvey {
     return (
       this.title.valid &&
       this.category.valid &&
+      this.questions.length <= MAX_QUESTIONS &&
       this.questions.every(
         (question) =>
           question.text.valid &&

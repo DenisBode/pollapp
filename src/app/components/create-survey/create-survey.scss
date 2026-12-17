@@ -316,6 +316,7 @@
   font-weight: 700;
   cursor: pointer;
   @include hover-primary-button;
+  @include disabled-button;
 }
 
 .visually-hidden {
@@ -371,6 +372,10 @@
   color: $error;
   font-size: 14px;
   font-weight: 600;
+}
+
+.question-limit {
+  margin-top: 40px; // gleiche Position wie "Add next question"
 }
 
 .error-answer {

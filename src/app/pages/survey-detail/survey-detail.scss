@@ -166,6 +166,7 @@
   font-weight: 700;
   cursor: pointer;
   @include hover-secondary-button;
+  @include disabled-button;
 }
 
 // Schritt 6: Ergebnisse

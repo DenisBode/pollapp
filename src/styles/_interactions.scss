@@ -104,3 +104,11 @@ $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
     opacity: 1;
   }
 }
+
+// Gesperrter Button: ausgegraut. Eigene Annahme, Figma definiert keinen Disabled-Zustand.
+@mixin disabled-button {
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
