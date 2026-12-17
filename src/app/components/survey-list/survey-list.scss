@@ -100,7 +100,7 @@
 
 .tab {
   padding: 2px 10px;
-  border: none;
+  border: unset;
   border-radius: 20px;
   background-color: $orange-light;
   color: $primary-purple;
@@ -148,7 +148,7 @@
 
 .btn-retry {
   padding: 6px 12px;
-  border: none;
+  border: unset;
   border-radius: 10px;
   background-color: $primary-orange-30;
   color: $white;

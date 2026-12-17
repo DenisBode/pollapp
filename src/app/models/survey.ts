@@ -1,3 +1,4 @@
+/** A survey row from the Supabase table `surveys`. */
 export interface Survey {
   id: number;
   created_at: string;
@@ -8,6 +9,7 @@ export interface Survey {
   question: string | null;
 }
 
+/** A question row from the Supabase table `questions`. */
 export interface Question {
   id: number;
   survey_id: number;
@@ -17,12 +19,14 @@ export interface Question {
   created_at?: string;
 }
 
+/** A question entered in the create form, before it is saved. */
 export interface NewQuestion {
   text: string;
   allowMultiple: boolean;
   answers: string[];
 }
 
+/** An answer option row from the Supabase table `options`. */
 export interface Option {
   id: number;
   survey_id: number;

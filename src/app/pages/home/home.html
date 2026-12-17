@@ -4,8 +4,11 @@
   <app-hero (openCreate)="showCreate.set(true)" />
   <app-survey-list />
   @if (showCreate()) {
-    <div class="overlay" (click)="showCreate.set(false)">
+    <div class="overlay" (click)="showCreate.set(false)" (keydown.escape)="showCreate.set(false)">
       <app-create-survey
+        role="dialog"
+        aria-modal="true"
+        aria-label="Create new survey"
         (closed)="showCreate.set(false)"
         (click)="$event.stopPropagation()"
       />

@@ -1,10 +1,11 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Hero } from '../../components/hero/hero';
-import { SurveyList } from '../../components/survey-list/survey-list';
 import { CreateSurvey } from '../../components/create-survey/create-survey';
 import { Header } from '../../components/header/header';
+import { Hero } from '../../components/hero/hero';
+import { SurveyList } from '../../components/survey-list/survey-list';
 
+/** Home screen: hero, survey list and the create form as overlay. */
 @Component({
   imports: [Header, Hero, SurveyList, CreateSurvey],
   selector: 'app-home',
@@ -16,8 +17,8 @@ export class Home implements OnInit {
   private router = inject(Router);
   showCreate = signal(false);
 
-  // "Create survey" im Header der Detailseite fuehrt zu /?create=1 -> Formular oeffnen
-  ngOnInit() {
+  /** Opens the create form if the page was called with ?create=1, then removes the parameter. */
+  ngOnInit(): void {
     if (this.route.snapshot.queryParamMap.get('create')) {
       this.showCreate.set(true);
       this.router.navigate([], { queryParams: {}, replaceUrl: true });

@@ -1,0 +1,209 @@
+@use '../../../styles/colors' as *;
+@use '../../../styles/interactions' as *;
+@use '../../../styles/breakpoints' as *;
+
+// Felder des Formulars: Fragenblock, Eingabefelder, Antworten, Papierkorb, Buttons im Panel
+
+// Fragenblock: Frage + Antworten
+.question-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.field-head,
+.answers-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 429px;
+  max-width: 100%;
+}
+
+// Papierkorb laut Figma-Komponente "Delete": 26x26, Icon weiss.
+// Das Icon liegt als Maske, damit es beim Hover die Farbe wechseln kann.
+.btn-trash {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: unset;
+  border-radius: 3px;
+  background: none;
+  cursor: pointer;
+  @include touch-target;
+
+  &::before {
+    content: '';
+    width: 17px;
+    height: 20px;
+    background-color: $white;
+    mask: url('../../../../public/img/delete.png') no-repeat center / contain;
+  }
+
+  // Figma "hover": Hintergrund Weiss mit $primary-orange 60 %, Icon $primary-purple
+  @include on-hover {
+    background-color: $delete-hover-bg;
+
+    &::before {
+      background-color: $primary-purple;
+    }
+  }
+}
+
+// "Allow multiple answers." klein rechts neben "Answers"
+.multiple {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+// Checkbox laut Figma-Komponente "check box" (Rahmen hier weiss wie im Screenshot)
+.multiple-input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  border: 1.5px solid $white;
+  border-radius: 3px;
+  appearance: none;
+  cursor: pointer;
+
+  @include on-hover {
+    border-color: $bg-card;
+    background-color: $secondary-orange-60;
+  }
+
+  &:checked {
+    border-color: $primary-orange;
+    background: $primary-orange url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" fill="none" stroke="%2335273a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat center;
+  }
+}
+
+// "Add next question": Secondary Button mit Plus (wie im Screenshot)
+.btn-next-question {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin-top: 40px;
+  padding: 6px 12px;
+  border: unset;
+  border-radius: 10px;
+  background-color: $primary-orange-30;
+  color: $white;
+  font-family: 'Nokora', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  @include hover-secondary-button;
+
+  img {
+    width: 18px;
+    filter: brightness(0) invert(1); // add-circle.png ist dunkel, in Figma weiss
+  }
+}
+
+.field-label {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.field-optional {
+  font-weight: 500; // Figma: Regular 400, lokal noch nicht eingebunden
+}
+
+// Eingabefeld laut Figma-Komponente "Imput field"
+.field-input {
+  width: 429px;
+  max-width: 100%;
+  height: 37px;
+  padding: 7px 13px;
+  border: unset;
+  border-radius: 5px 20px 5px 5px;
+  outline: none;
+  background-color: $off-white;
+  color: $primary-purple;
+  font-family: inherit;
+  font-size: 16px;
+
+  &:focus {
+    background-color: $orange-light;
+  }
+}
+
+.field-date {
+  width: 222px;
+}
+
+.field-textarea {
+  width: 417px;
+  height: 108px;
+
+  @include respond-to(lg) {
+    width: 100%;
+  }
+  resize: vertical;
+}
+
+// Kategorie-Dropdown (Komponente app-dropdown), Text auf Hoehe des Labels "Set end date"
+.category-dropdown {
+  margin-top: -2px;
+  font-size: 16px;
+}
+
+// Antworten
+.answers {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.answer-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 429px;
+
+  // Input fuellt die Zeile, Papierkorb endet buendig mit dem Papierkorb der Frage
+  .field-input {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+.answer-letter {
+  width: 20px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+
+// Tertiary Button: unterstrichener Textlink mit Plus
+.btn-add-answer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0 28px;
+  padding: 4px 8px;
+  border: unset;
+  background: none;
+  color: $white;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  @include hover-tertiary-button;
+
+  img {
+    width: 18px;
+    filter: brightness(0) invert(1); // add-circle.png ist dunkel, in Figma weiss
+  }
+}

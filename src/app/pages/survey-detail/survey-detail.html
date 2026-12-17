@@ -1,6 +1,6 @@
 <app-header theme="light" />
 
-<div class="detail">
+<main class="detail">
   @if (dbService.detailLoading()) {
     <p class="state">Loading…</p>
   } @else if (dbService.detailError()) {
@@ -114,4 +114,4 @@
       </div>
     </section>
   }
-</div>
+</main>

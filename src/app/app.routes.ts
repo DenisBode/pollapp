@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { SurveyDetail } from './pages/survey-detail/survey-detail';
 
+/** Routes of the app: home screen and detail page of one survey. */
 export const routes: Routes = [
   {
     path: '',

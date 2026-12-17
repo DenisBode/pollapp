@@ -1,8 +1,7 @@
 @use '../../../styles/colors' as *;
 @use '../../../styles/interactions' as *;
 @use '../../../styles/breakpoints' as *;
-
-// Werte aus dem Figma-Screenshot "Create Survey" geschaetzt (Figma-Abruflimit), siehe Kommentare
+@use './create-survey-fields';
 
 // Karte
 .create {
@@ -14,7 +13,7 @@
   max-height: 95vh;
   padding: 40px 60px;
   overflow-y: auto;
-  border-radius: 0 100px 0 0; // geschaetzt
+  border-radius: 0 100px 0 0;
   background-color: $primary-purple;
   color: $white;
 
@@ -24,7 +23,7 @@
 
   @include respond-to(sm) {
     padding: 24px 16px;
-    border-radius: 0 60px 0 0; // geschaetzt
+    border-radius: 0 60px 0 0;
   }
 }
 
@@ -52,7 +51,7 @@
 .create-title {
   margin-top: 8px;
   font-family: 'Nerko One', cursive;
-  font-size: 48px; // geschaetzt
+  font-size: 48px;
   font-weight: 400;
   color: $headline-orange;
 
@@ -68,7 +67,7 @@
   align-items: center;
   gap: 8px;
   padding: 6px 12px;
-  border: none;
+  border: unset;
   border-radius: 10px;
   background-color: $primary-orange-30;
   color: $white;
@@ -105,12 +104,12 @@
 // links Name, Datum/Kategorie, Fragen; rechts Beschreibung und "Add next question"
 .panel {
   display: grid;
-  grid-template-columns: 464px 1fr; // geschaetzt
+  grid-template-columns: 464px 1fr;
   align-items: start;
-  column-gap: 64px; // geschaetzt
+  column-gap: 64px;
   row-gap: 16px;
-  padding: 48px 40px 64px 32px; // geschaetzt
-  border-radius: 0 80px 0 0; // geschaetzt
+  padding: 48px 40px 64px 32px;
+  border-radius: 0 80px 0 0;
   background-color: $overlay-purple;
 
   // Figma mobil: eine Spalte, Reihenfolge Name, Kategorie, Datum, Beschreibung, Fragen
@@ -124,7 +123,7 @@
 
   @include respond-to(sm) {
     padding: 24px 16px;
-    border-radius: 0 40px 0 0; // geschaetzt
+    border-radius: 0 40px 0 0;
   }
 }
 
@@ -207,7 +206,7 @@
 .field-row {
   display: flex;
   align-items: flex-start;
-  gap: 16px; // geschaetzt
+  gap: 16px;
 }
 
 // Eingabefeld mit Papierkorb rechts daneben (Name, Datum, Beschreibung)
@@ -238,210 +237,6 @@
   align-items: flex-start;
 }
 
-// Fragenblock: Frage + Antworten
-.question-block {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: 40px; // geschaetzt
-}
-
-.field-head,
-.answers-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 429px;
-  max-width: 100%;
-}
-
-// Papierkorb laut Figma-Komponente "Delete": 26x26, Icon weiss.
-// Das Icon liegt als Maske, damit es beim Hover die Farbe wechseln kann.
-.btn-trash {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-shrink: 0;
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  border: none;
-  border-radius: 3px;
-  background: none;
-  cursor: pointer;
-  @include touch-target;
-
-  &::before {
-    content: '';
-    width: 17px;
-    height: 20px;
-    background-color: $white;
-    mask: url('../../../../public/img/delete.png') no-repeat center / contain;
-  }
-
-  // Figma "hover": Hintergrund Weiss mit $primary-orange 60 %, Icon $primary-purple
-  @include on-hover {
-    background-color: $delete-hover-bg;
-
-    &::before {
-      background-color: $primary-purple;
-    }
-  }
-}
-
-// "Allow multiple answers." klein rechts neben "Answers"
-.multiple {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-// Checkbox laut Figma-Komponente "check box" (Rahmen hier weiss wie im Screenshot)
-.multiple-input {
-  width: 15px;
-  height: 15px;
-  margin: 0;
-  border: 1.5px solid $white;
-  border-radius: 3px;
-  appearance: none;
-  cursor: pointer;
-
-  @include on-hover {
-    border-color: $bg-card;
-    background-color: $secondary-orange-60;
-  }
-
-  &:checked {
-    border-color: $primary-orange;
-    background: $primary-orange url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" fill="none" stroke="%2335273a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat center;
-  }
-}
-
-// "Add next question": Secondary Button mit Plus (wie im Screenshot)
-.btn-next-question {
-  display: flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 8px;
-  margin-top: 40px; // geschaetzt
-  padding: 6px 12px;
-  border: none;
-  border-radius: 10px;
-  background-color: $primary-orange-30;
-  color: $white;
-  font-family: 'Nokora', sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  @include hover-secondary-button;
-
-  img {
-    width: 18px;
-    filter: brightness(0) invert(1); // add-circle.png ist dunkel, in Figma weiss
-  }
-}
-
-.field-label {
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.field-optional {
-  font-weight: 500; // Figma: Regular 400, lokal noch nicht eingebunden
-}
-
-// Eingabefeld laut Figma-Komponente "Imput field"
-.field-input {
-  width: 429px;
-  max-width: 100%;
-  height: 37px;
-  padding: 7px 13px;
-  border: none;
-  border-radius: 5px 20px 5px 5px;
-  outline: none;
-  background-color: $off-white;
-  color: $primary-purple;
-  font-family: inherit;
-  font-size: 16px;
-
-  &:focus {
-    background-color: $orange-light;
-  }
-}
-
-.field-date {
-  width: 222px; // geschaetzt
-}
-
-.field-textarea {
-  width: 417px; // geschaetzt
-  height: 108px; // geschaetzt
-
-  @include respond-to(lg) {
-    width: 100%;
-  }
-  resize: vertical;
-}
-
-// Kategorie-Dropdown (Komponente app-dropdown), Text auf Hoehe des Labels "Set end date"
-.category-dropdown {
-  margin-top: -2px; // geschaetzt
-  font-size: 16px;
-}
-
-// Antworten
-.answers {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.answer-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  max-width: 429px;
-
-  // Input fuellt die Zeile, Papierkorb endet buendig mit dem Papierkorb der Frage
-  .field-input {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-}
-
-.answer-letter {
-  width: 20px;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-
-// Tertiary Button: unterstrichener Textlink mit Plus
-.btn-add-answer {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 8px 0 0 28px;
-  padding: 4px 8px;
-  border: none;
-  background: none;
-  color: $white;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: underline;
-  cursor: pointer;
-  @include hover-tertiary-button;
-
-  img {
-    width: 18px;
-    filter: brightness(0) invert(1); // add-circle.png ist dunkel, in Figma weiss
-  }
-}
-
 // Primary Button unten rechts
 .create-foot {
   display: flex;
@@ -455,7 +250,7 @@
 
 .btn-publish {
   padding: 12px 16px;
-  border: none;
+  border: unset;
   border-radius: 10px;
   background-color: $secondary-orange;
   color: $text-dark;
@@ -465,15 +260,6 @@
   cursor: pointer;
   @include hover-primary-button;
   @include disabled-button;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
 }
 
 // Bestaetigung nach Publish (Figma "Overlay")
@@ -509,7 +295,7 @@
   display: flex;
   margin-top: 5px;
   padding: 0;
-  border: none;
+  border: unset;
   background: none;
   cursor: pointer;
 }

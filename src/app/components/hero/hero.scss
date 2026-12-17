@@ -73,7 +73,7 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1); // federt kurz ueber das Ziel h
 .btn-primary {
   margin-top: 40px;
   padding: 12px 16px;
-  border: none;
+  border: unset;
   border-radius: 10px;
   background-color: $secondary-orange;
   color: $text-dark;

@@ -1,28 +1,32 @@
-import { Component, inject, signal, output } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, inject, output, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { CATEGORIES } from '../../constants/categories';
-import { Dropdown, DropdownOption } from '../dropdown/dropdown';
+import { NewQuestion, Survey } from '../../models/survey';
 import { Supabase } from '../../service/supabase';
-import { NewQuestion } from '../../models/survey';
+import { answerLetter } from '../../utils/answer-letter';
 import { notBlank, notInPast, today } from '../../validators/survey-validators';
+import { Dropdown, DropdownOption } from '../dropdown/dropdown';
 
-// Ein Fragenblock im Formular: Fragetext, Mehrfachauswahl, Antwortfelder
+/** One question block of the form: question text, multiple choice flag and answer fields. */
 interface QuestionForm {
   text: FormControl<string | null>;
   allowMultiple: FormControl<boolean | null>;
   answers: FormControl<string | null>[];
 }
 
+/** Limits for answers per question and questions per survey. */
 const MIN_ANSWERS = 2;
 const MAX_ANSWERS = 6;
 const MAX_QUESTIONS = 5;
-// Maximale Zeichenzahl je Feld (eigene Annahme, nicht aus Figma/Checkliste)
+
+/** Maximum number of characters per field. */
 const MAX_TITLE = 100;
 const MAX_QUESTION = 200;
 const MAX_ANSWER = 100;
 const MAX_DESCRIPTION = 500;
 
+/** Form to create a survey with one or more questions. Shown as overlay on the home screen. */
 @Component({
   imports: [ReactiveFormsModule, Dropdown],
   selector: 'app-create-survey',
@@ -33,9 +37,9 @@ export class CreateSurvey {
   dbService = inject(Supabase);
   private router = inject(Router);
 
+  closed = output<void>();
   showSuccess = signal(false);
   newSurveyId: number | null = null;
-  categories = CATEGORIES;
   categoryOptions: DropdownOption[] = CATEGORIES.map((item) => ({ value: item, label: item }));
 
   category = new FormControl('', { validators: [Validators.required] });
@@ -54,12 +58,12 @@ export class CreateSurvey {
   maxAnswer = MAX_ANSWER;
   maxDescription = MAX_DESCRIPTION;
   today = today();
+  letter = answerLetter;
 
-  letter(i: number) {
-    return String.fromCharCode(65 + i);
-  }
-
-  // Neue leere Frage mit 2 Antwortfeldern
+  /**
+   * Creates an empty question block with the minimum number of answers.
+   * @returns The controls of the new question.
+   */
   newQuestion(): QuestionForm {
     return {
       text: new FormControl('', {
@@ -70,40 +74,58 @@ export class CreateSurvey {
     };
   }
 
-  newAnswer() {
+  /**
+   * Creates an empty answer field.
+   * @returns The control of the new answer.
+   */
+  newAnswer(): FormControl<string | null> {
     return new FormControl('', {
       validators: [Validators.required, notBlank, Validators.maxLength(MAX_ANSWER)],
     });
   }
 
-  // Papierkorb an Name, Enddatum und Beschreibung: Feld leeren
-  clearField(control: FormControl<string | null>) {
+  /**
+   * Empties one field (trash icon next to name, end date and description).
+   * @param control The control to empty.
+   */
+  clearField(control: FormControl<string | null>): void {
     control.reset('');
   }
 
-  addQuestion() {
+  /** Adds a question block until the maximum is reached. */
+  addQuestion(): void {
     if (this.questions.length >= MAX_QUESTIONS) return;
     this.questions.push(this.newQuestion());
   }
 
-  // Papierkorb: Frage 1 wird nur geleert, jede weitere Frage verschwindet ganz
-  deleteQuestion(index: number) {
-    if (index === 0) {
-      const first = this.questions[0];
-      first.text.reset('');
-      first.answers.forEach((answer) => answer.reset(''));
+  /**
+   * Trash icon of a question: the first question is only emptied, every other question is removed.
+   * @param index Position of the question.
+   */
+  deleteQuestion(index: number): void {
+    if (index > 0) {
+      this.questions.splice(index, 1);
       return;
     }
-    this.questions.splice(index, 1);
+    this.questions[0].text.reset('');
+    this.questions[0].answers.forEach((answer) => answer.reset(''));
   }
 
-  addAnswer(question: QuestionForm) {
+  /**
+   * Adds an answer field until the maximum is reached.
+   * @param question The question block to extend.
+   */
+  addAnswer(question: QuestionForm): void {
     if (question.answers.length >= MAX_ANSWERS) return;
     question.answers.push(this.newAnswer());
   }
 
-  // Papierkorb an einer Antwort: bei nur 2 Antworten leeren, sonst entfernen
-  removeAnswer(question: QuestionForm, index: number) {
+  /**
+   * Trash icon of an answer: emptied while only the minimum is left, otherwise removed.
+   * @param question The question block of the answer.
+   * @param index Position of the answer.
+   */
+  removeAnswer(question: QuestionForm, index: number): void {
     if (question.answers.length <= MIN_ANSWERS) {
       question.answers[index].reset('');
       return;
@@ -111,60 +133,83 @@ export class CreateSurvey {
     question.answers.splice(index, 1);
   }
 
-  canPublish() {
+  /**
+   * Checks whether the whole form is valid. Controls the Publish button.
+   * @returns True if all survey fields and all questions are valid.
+   */
+  canPublish(): boolean {
+    const surveyFields = [this.title, this.category, this.endDate, this.description];
     return (
-      this.title.valid &&
-      this.category.valid &&
-      this.endDate.valid &&
-      this.description.valid &&
+      surveyFields.every((control) => control.valid) &&
       this.questions.length <= MAX_QUESTIONS &&
-      this.questions.every(
-        (question) =>
-          question.text.valid &&
-          question.answers.length >= MIN_ANSWERS &&
-          question.answers.length <= MAX_ANSWERS &&
-          question.answers.every((answer) => answer.valid),
-      )
+      this.questions.every((question) => this.isQuestionValid(question))
     );
   }
 
-  async publish() {
+  /** Saves the survey and shows the success message. Does nothing while the form is invalid. */
+  async publish(): Promise<void> {
     if (!this.canPublish()) return;
-    const survey = {
-      title: this.title.value!.trim(),
-      category: this.category.value!,
-      question: this.questions[0].text.value?.trim() || null,
-      description: this.description.value?.trim() || null,
-      end_date: this.endDate.value || null,
-    };
-    const questions: NewQuestion[] = this.questions.map((question) => ({
-      text: question.text.value!.trim(),
-      allowMultiple: !!question.allowMultiple.value,
-      answers: question.answers.map((answer) => answer.value!.trim()),
-    }));
-    const id = await this.dbService.createSurvey(survey, questions);
+    const id = await this.dbService.createSurvey(this.buildSurvey(), this.buildQuestions());
     if (id === null) return;
-
     this.resetForm();
     this.newSurveyId = id;
     this.showSuccess.set(true);
   }
 
-  // Alle Felder leeren, wieder eine Frage mit 2 leeren Antworten
-  resetForm() {
+  /** Empties all fields and goes back to one question with two empty answers. */
+  resetForm(): void {
     [this.category, this.title, this.description, this.endDate].forEach((control) =>
       control.reset(''),
     );
     this.questions = [this.newQuestion()];
   }
 
-  // Meldung schliessen und zur neuen Umfrage wechseln
-  closeSuccess() {
+  /** Closes the success message and opens the new survey. */
+  closeSuccess(): void {
     this.showSuccess.set(false);
     if (this.newSurveyId !== null) {
       this.router.navigate(['/survey', this.newSurveyId]);
     }
   }
 
-  closed = output<void>();
+  /**
+   * Checks one question block: text valid, 2 to 6 answers, every answer valid.
+   * @param question The question block to check.
+   * @returns True if the question can be saved.
+   */
+  private isQuestionValid(question: QuestionForm): boolean {
+    const answerCount = question.answers.length;
+    return (
+      question.text.valid &&
+      answerCount >= MIN_ANSWERS &&
+      answerCount <= MAX_ANSWERS &&
+      question.answers.every((answer) => answer.valid)
+    );
+  }
+
+  /**
+   * Builds the survey row from the form values. Optional empty fields become null.
+   * @returns The fields for the table `surveys`.
+   */
+  private buildSurvey(): Partial<Survey> {
+    return {
+      title: this.title.value!.trim(),
+      category: this.category.value!,
+      question: this.questions[0].text.value?.trim() || null,
+      description: this.description.value?.trim() || null,
+      end_date: this.endDate.value || null,
+    };
+  }
+
+  /**
+   * Builds the questions with trimmed texts from the form values.
+   * @returns The questions with their answers.
+   */
+  private buildQuestions(): NewQuestion[] {
+    return this.questions.map((question) => ({
+      text: question.text.value!.trim(),
+      allowMultiple: !!question.allowMultiple.value,
+      answers: question.answers.map((answer) => answer.value!.trim()),
+    }));
+  }
 }

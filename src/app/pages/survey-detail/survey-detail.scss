@@ -44,7 +44,7 @@
 
   @include respond-to(sm) {
     padding: 24px 16px;
-    border-radius: 0 80px 0 0; // geschaetzt
+    border-radius: 0 80px 0 0;
   }
 }
 
@@ -76,7 +76,7 @@
   gap: 8px;
   min-height: 44px;
   padding: 0;
-  border: none;
+  border: unset;
   background: none;
   color: $primary-purple;
   font-family: inherit;
@@ -120,7 +120,7 @@
   display: none;
   justify-content: center;
   align-items: center;
-  width: 32px; // geschaetzt
+  width: 32px;
   height: 32px;
   border-radius: 6px;
   background-color: $primary-orange-30;
@@ -269,7 +269,7 @@
   align-self: flex-end;
   margin-top: 16px; // 24px unter den Antworten (inkl. 8px gap)
   padding: 8px 12px;
-  border: none;
+  border: unset;
   border-radius: 10px;
   background-color: $primary-orange-30;
   color: $primary-purple;
@@ -357,7 +357,7 @@
 
 .btn-retry {
   padding: 8px 12px;
-  border: none;
+  border: unset;
   border-radius: 10px;
   background-color: $primary-orange-30;
   color: $primary-purple;
