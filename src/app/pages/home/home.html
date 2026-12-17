@@ -2,6 +2,8 @@
   <app-hero (openCreate)="showCreate.set(true)" />
   <app-survey-list />
   @if (showCreate()) {
-    <app-create-survey />
+    <div class="overlay">
+      <app-create-survey />
+    </div>
   }
 </main>
