@@ -17,7 +17,6 @@ export interface Question {
   created_at?: string;
 }
 
-// Eingaben einer Frage aus dem Formular, vor dem Speichern
 export interface NewQuestion {
   text: string;
   allowMultiple: boolean;

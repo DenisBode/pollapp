@@ -385,30 +385,10 @@
   resize: vertical;
 }
 
-// Dropdown wie "Sort by categories" auf der Startseite
-.category-select {
-  align-self: flex-start;
-  margin-top: -6px; // Text auf Hoehe des Labels "Set end date" (geschaetzt)
-  height: 32px;
-  padding: 4px 28px 4px 10px;
-  field-sizing: content; // so breit wie der gewaehlte Text, Pfeil direkt dahinter (Chrome/Edge)
-  border: none;
-  border-radius: 6px;
-  background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="15" height="8" viewBox="0 0 15 8"><path d="M0 0h15L7.5 8z" fill="white"/></svg>') no-repeat right 6px center;
-  color: $white;
+// Kategorie-Dropdown (Komponente app-dropdown), Text auf Hoehe des Labels "Set end date"
+.category-dropdown {
+  margin-top: -2px; // geschaetzt
   font-size: 16px;
-  font-weight: 700;
-  appearance: none;
-  cursor: pointer;
-
-  @include respond-to(lg) {
-    margin-top: 0;
-  }
-
-  option {
-    color: $text-dark;
-    font-weight: 500;
-  }
 }
 
 // Antworten

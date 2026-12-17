@@ -58,13 +58,14 @@
         </div>
 
         <div class="field field-category">
-          <label class="visually-hidden" for="category">Choose category</label>
-          <select class="category-select" id="category" [formControl]="category">
-            <option value="">Choose category</option>
-            @for (item of categories; track item) {
-              <option [value]="item">{{ item }}</option>
-            }
-          </select>
+          <app-dropdown
+            class="category-dropdown"
+            label="Choose category"
+            [options]="categoryOptions"
+            [selected]="category.value ?? ''"
+            (selectedChange)="category.setValue($event)"
+            (closed)="category.markAsTouched()"
+          />
           @if (category.invalid && category.touched) {
             <span class="error">Please choose a category.</span>
           }

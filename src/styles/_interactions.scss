@@ -145,3 +145,21 @@ $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
     transform: translate(-50%, -50%);
   }
 }
+
+// Dropdown-Button: Hintergrund #d9d9d9 12 %, Pfeil $primary-orange
+@mixin hover-dropdown($arrow: '.dropdown-arrow') {
+  @include on-hover {
+    background-color: $dropdown-hover-bg;
+
+    #{$arrow} {
+      background-color: $primary-orange;
+    }
+  }
+}
+
+// Dropdown-Eintrag: Hintergrund $purple-light
+@mixin hover-dropdown-option {
+  @include on-hover {
+    background-color: $purple-light;
+  }
+}

@@ -116,27 +116,9 @@
   background-color: $primary-orange;
 }
 
-.category-select {
-  width: 206px;
-  height: 32px;
-  padding: 4px 34px 4px 10px;
-  border: none;
-  border-radius: 6px;
-  background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="15" height="8" viewBox="0 0 15 8"><path d="M0 0h15L7.5 8z" fill="white"/></svg>') no-repeat right 10px center;
-  color: $white;
+// Schriftgroesse fuer den Dropdown-Button (Komponente app-dropdown)
+.category-dropdown {
   font-size: 18px;
-  font-weight: 700;
-  appearance: none;
-  cursor: pointer;
-
-  @include respond-to(md) {
-    height: 44px; // Touch-Ziel
-  }
-
-  option {
-    color: $text-dark;
-    font-weight: 500;
-  }
 }
 
 .survey-grid {

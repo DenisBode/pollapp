@@ -34,16 +34,14 @@
       </button>
     </div>
 
-    <select class="category-select" (change)="setCategory($any($event.target).value)">
-      <option value="all" [selected]="selectedCategory()[activeTab()] === 'all'">
-        Sort by categories
-      </option>
-      @for (category of categories; track category) {
-        <option [value]="category" [selected]="selectedCategory()[activeTab()] === category">
-          {{ category }}
-        </option>
-      }
-    </select>
+    <app-dropdown
+      class="category-dropdown"
+      label="Sort by categories"
+      emptyValue="all"
+      [options]="categoryOptions"
+      [selected]="selectedCategory()[activeTab()]"
+      (selectedChange)="setCategory($event)"
+    />
   </div>
 
   @if (dbService.surveysLoading()) {

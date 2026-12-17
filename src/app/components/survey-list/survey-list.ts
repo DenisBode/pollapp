@@ -2,11 +2,12 @@ import { Component, computed, signal, inject } from '@angular/core';
 import { Supabase } from '../../service/supabase';
 import { SurveyCard } from '../survey-card/survey-card';
 import { CATEGORIES } from '../../constants/categories';
+import { Dropdown, DropdownOption } from '../dropdown/dropdown';
 
 const SOON_DAYS = 7;
 
 @Component({
-  imports: [SurveyCard],
+  imports: [SurveyCard, Dropdown],
   selector: 'app-survey-list',
   styleUrl: './survey-list.scss',
   templateUrl: './survey-list.html',
@@ -17,6 +18,10 @@ export class SurveyList {
   activeTab = signal<'running' | 'finished'>('running');
   selectedCategory = signal({ running: 'all', finished: 'all' });
   categories = CATEGORIES;
+  categoryOptions: DropdownOption[] = [
+    { value: 'all', label: 'All Surveys' },
+    ...CATEGORIES.map((category) => ({ value: category, label: category })),
+  ];
 
   setCategory(value: string) {
     this.selectedCategory.update((current) => ({ ...current, [this.activeTab()]: value }));

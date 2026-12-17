@@ -2,6 +2,7 @@ import { Component, inject, signal, output } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CATEGORIES } from '../../constants/categories';
+import { Dropdown, DropdownOption } from '../dropdown/dropdown';
 import { Supabase } from '../../service/supabase';
 import { NewQuestion } from '../../models/survey';
 import { notBlank, notInPast, today } from '../../validators/survey-validators';
@@ -23,7 +24,7 @@ const MAX_ANSWER = 100;
 const MAX_DESCRIPTION = 500;
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, Dropdown],
   selector: 'app-create-survey',
   styleUrl: './create-survey.scss',
   templateUrl: './create-survey.html',
@@ -35,6 +36,7 @@ export class CreateSurvey {
   showSuccess = signal(false);
   newSurveyId: number | null = null;
   categories = CATEGORIES;
+  categoryOptions: DropdownOption[] = CATEGORIES.map((item) => ({ value: item, label: item }));
 
   category = new FormControl('', { validators: [Validators.required] });
   title = new FormControl('', {

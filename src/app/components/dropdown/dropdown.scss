@@ -1,0 +1,92 @@
+@use '../../../styles/colors' as *;
+@use '../../../styles/interactions' as *;
+
+// Dropdown laut Figma-Vorlage "Sort by categories".
+// Schriftgroesse des Buttons kommt von der Eltern-Komponente (font-size am app-dropdown).
+:host {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+// Zustand geschlossen: transparent, Pfeil weiss
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px; // geschaetzt
+  padding: 2px 10px;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  color: $white;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  @include hover-dropdown;
+  @include touch-target;
+
+  &:focus-visible {
+    outline: 2px solid $primary-orange;
+    outline-offset: 2px;
+  }
+}
+
+.dropdown-arrow {
+  width: 15px;
+  height: 8px;
+  background-color: $white;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transition: transform $transition-default;
+}
+
+// Zustand geoeffnet: Hintergrund wie Hover, Pfeil orange und gedreht
+.dropdown-open {
+  background-color: $dropdown-hover-bg;
+
+  .dropdown-arrow {
+    background-color: $primary-orange;
+    transform: rotate(180deg);
+  }
+}
+
+// Zustand nach Auswahl: gewaehlter Wert in Orange unter dem Button
+.dropdown-value {
+  padding: 0 10px;
+  color: $primary-orange;
+  font-size: 14px;
+  font-weight: 500; // Figma: Regular 400, lokal noch nicht eingebunden
+}
+
+// Menue: weiss, Radius 6, 206 px, ueber dem restlichen Inhalt
+.dropdown-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 10;
+  width: 206px;
+  margin: 0;
+  padding: 4px; // geschaetzt
+  border-radius: 6px;
+  background-color: $white;
+  list-style: none;
+  box-shadow: 0 4px 12px $shadow-dark-25; // nicht in Figma, trennt das Menue von hellen Feldern darunter
+  outline: none; // Fokus zeigt der markierte Eintrag ($purple-light)
+}
+
+// Eintrag: Mulish 14, $primary-purple; Hover und Tastatur-Markierung $purple-light
+.dropdown-option {
+  padding: 4px 6px; // geschaetzt
+  border-radius: 6px;
+  color: $primary-purple;
+  font-size: 14px;
+  font-weight: 500; // Figma: Regular 400, lokal noch nicht eingebunden
+  cursor: pointer;
+  @include hover-dropdown-option;
+}
+
+.dropdown-option-active {
+  background-color: $purple-light;
+}

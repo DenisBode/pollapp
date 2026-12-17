@@ -1,0 +1,44 @@
+<button
+  #toggleButton
+  class="dropdown-toggle"
+  type="button"
+  aria-haspopup="listbox"
+  [class.dropdown-open]="isOpen()"
+  [attr.aria-expanded]="isOpen()"
+  [attr.aria-controls]="id + '-list'"
+  (click)="toggle()"
+  (keydown)="onButtonKeydown($event)"
+>
+  {{ label() }}
+  <span class="dropdown-arrow"></span>
+</button>
+
+@if (selectedLabel()) {
+  <span class="dropdown-value">{{ selectedLabel() }}</span>
+}
+
+@if (isOpen()) {
+  <ul
+    #list
+    class="dropdown-list"
+    role="listbox"
+    tabindex="-1"
+    [id]="id + '-list'"
+    [attr.aria-label]="label()"
+    [attr.aria-activedescendant]="optionId(activeIndex())"
+    (keydown)="onListKeydown($event)"
+  >
+    @for (option of options(); track option.value; let i = $index) {
+      <li
+        class="dropdown-option"
+        role="option"
+        [id]="optionId(i)"
+        [class.dropdown-option-active]="i === activeIndex()"
+        [attr.aria-selected]="option.value === selected()"
+        (click)="choose(option)"
+      >
+        {{ option.label }}
+      </li>
+    }
+  </ul>
+}
