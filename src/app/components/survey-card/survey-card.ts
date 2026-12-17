@@ -1,11 +1,12 @@
 import { Component, computed, input } from '@angular/core';
 import { Survey } from '../../models/survey';
 import { DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, RouterLink],
   selector: 'app-survey-card',
   styleUrl: './survey-card.scss',
   templateUrl: './survey-card.html',

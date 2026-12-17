@@ -1,15 +1,17 @@
-<article class="card" [class.card-soon]="variant() === 'soon'">
-  <div class="card-head">
-    <span class="card-category">{{ survey().category }}</span>
-    <h3 class="card-title">{{ survey().title }}</h3>
-  </div>
+<a [routerLink]="['/survey', survey().id]">
+  <article class="card" [class.card-soon]="variant() === 'soon'">
+    <div class="card-head">
+      <span class="card-category">{{ survey().category }}</span>
+      <h3 class="card-title">{{ survey().title }}</h3>
+    </div>
 
-  @let days = daysLeft();
-  @if (days !== null) {
-    @if (days > 0) {
-      <span class="card-deadline">Ends in {{ days }} {{ days === 1 ? 'Day' : 'Days' }}</span>
-    } @else {
-      <span class="card-deadline">Ended {{ survey().end_date | date: 'dd.MM.yyyy' }}</span>
+    @let days = daysLeft();
+    @if (days !== null) {
+      @if (days > 0) {
+        <span class="card-deadline">Ends in {{ days }} {{ days === 1 ? 'Day' : 'Days' }}</span>
+      } @else {
+        <span class="card-deadline">Ended {{ survey().end_date | date: 'dd.MM.yyyy' }}</span>
+      }
     }
-  }
-</article>
+  </article>
+</a>
