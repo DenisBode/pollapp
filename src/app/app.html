@@ -1,9 +1,3 @@
-<button (click)="activeTab.set('running')">Laufende Umfragen</button>
-<button (click)="activeTab.set('finished')">Abgeschlossene Umfragen</button>
-<p>{{ activeTab() }}</p>
-
-@for (survey of visibleSurveys(); track survey.id) {
-  <app-survey-card [survey]="survey" />
-}
+<app-survey-list></app-survey-list>
 
 <router-outlet />

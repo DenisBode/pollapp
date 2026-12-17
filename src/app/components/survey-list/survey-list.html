@@ -1,0 +1,11 @@
+<button (click)="activeTab.set('running')">Laufende Umfragen</button>
+<button (click)="activeTab.set('finished')">Abgeschlossene Umfragen</button>
+<p>{{ activeTab() }}</p>
+
+<button (click)="selectedCategory.set('all')">Alle</button>
+<button (click)="selectedCategory.set('Team Activities')">Team Activities</button>
+<button (click)="selectedCategory.set('Technology & Innovation')">Technology & Innovation</button>
+
+@for (survey of visibleSurveys(); track survey.id) {
+  <app-survey-card [survey]="survey" />
+}
