@@ -4,15 +4,17 @@ A survey app built with Angular and Supabase. Users can browse surveys, create t
 
 This is a school project of the Developer Akademie.
 
+**Live demo:** `<ADD LIVE LINK HERE>`
+
 ## Features
 
-- **Ending soon:** Surveys that end within the next 7 days are shown above the list, sorted by end date (earliest first).
+- **Ending soon:** The three surveys that end next (within 7 days) are shown above the list, sorted by end date (earliest first).
 - **Survey list:** The home screen lists all surveys with category, title and deadline. Tabs switch between active and past surveys.
 - **Category filter:** Each tab has its own category filter, including "All Surveys".
 - **Create a survey:** The "New survey" button opens a form as an overlay (no separate route). Required fields are validated, optional fields are labelled "(optional)".
 - **Detail page:** A click on a survey opens its questions, answers, end date, category and description.
 - **Voting with live results:** Votes are cast per click. The results are shown next to the voting area (desktop) and update in real time.
-- **Past surveys:** Surveys whose end date has passed are listed under "Past survey" and can no longer be voted on.
+- **Past surveys:** Surveys whose end date has passed are listed under "Past survey". Their answers and results stay visible, but voting is locked.
 
 ## Extras
 
@@ -27,6 +29,11 @@ These go beyond the required user stories:
 - **One vote per browser:** After a successful vote the survey is remembered in the local storage of the browser. The answers are then locked and "You have already voted." is shown.
 - **Save feedback:** "Publish" and "Complete survey" are locked while saving. If saving fails, an error message is shown.
 - **Clear buttons:** Trash icons empty a field or remove a question or an answer.
+- **Placeholder switch:** All placeholder texts of the form can be turned on or off with `SHOW_PLACEHOLDERS` in `src/app/constants/placeholders.ts`.
+- **Fallback route:** Unknown paths lead back to the home screen.
+- **Accessibility:** Status and error messages, the dialog and the result bars carry ARIA roles. The form and the dropdown can be used with the keyboard.
+- **Animated hero:** The parts of the hero illustration move on hover. The animation is skipped on touch devices and with reduced motion.
+- **Local fonts:** All fonts are served from the project, no request to an external font service.
 
 ## Tech stack
 
@@ -119,7 +126,7 @@ The last line enables Realtime for the table `options`, which the live results n
 
 If your project still has the older structure with one question per survey, run `docs/migration-questions.sql` instead. It adds the table `questions` and keeps the existing data.
 
-For testing the "Past survey" tab, add at least one survey with an end date in the past.
+For test data, run `docs/seed-testdata.sql` afterwards. It adds 13 surveys with questions, answers and votes. The end dates are relative to the current day, so some surveys are ending soon and some are already past.
 
 ## Scripts
 
@@ -128,7 +135,7 @@ For testing the "Past survey" tab, add at least one survey with an end date in t
 | `npm start`     | Starts the development server (`ng serve`)    |
 | `npm run build` | Builds the app into `dist/`                   |
 | `npm run watch` | Rebuilds on every change (development build)  |
-| `npm test`      | Runs the unit tests with Vitest               |
+| `npm test`      | Runs the unit tests with Vitest (none yet)    |
 
 ## Project structure
 
@@ -138,15 +145,16 @@ src/
 │   ├── components/     Reusable parts: header, hero, survey-list, survey-card,
 │   │                   create-survey, dropdown
 │   ├── pages/          Routed pages: home, survey-detail
-│   ├── service/        Supabase service (data access, Realtime, loading and error state)
+│   ├── service/        Supabase service (data access, Realtime, loading and error state),
+│   │                   voted surveys (local storage)
 │   ├── models/         Interfaces: Survey, Question, Option
-│   ├── constants/      Survey categories
+│   ├── constants/      Survey categories, placeholder switch, time values
 │   ├── validators/     Form validators (notBlank, notInPast)
 │   └── utils/          Small helper functions
 ├── environments/       Supabase connection
 ├── styles/             SCSS partials: colors, fonts, breakpoints, hover mixins
 └── styles.scss         Global styles
-docs/                   SQL migration
+docs/                   SQL migration and test data
 public/img/             Images and icons
 ```
 
@@ -156,7 +164,6 @@ The layout follows the Figma design of the Developer Akademie. Figma does not de
 
 ## Known limitations
 
-- **No login:** Surveys and votes are anonymous. The app remembers a vote only in the local storage of the browser, so a user can vote again from another browser or after clearing the storage.
-- **Concurrent votes:** A vote reads the current count and writes it back increased by one. Two votes at the same moment can result in only one being counted.
+- **No login:** Surveys and votes are anonymous. A vote is only remembered in the same browser.
+- **Vote counting:** The app reads the current count and writes it back increased by one. Two votes at the same moment can result in only one being counted.
 - **Open write access:** The anonymous role may update `options`, which the voting needs. Anyone with the publishable key could change vote counts.
-- **Date picker:** The end date uses the native date picker of the browser, so its look differs between browsers.
