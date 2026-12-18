@@ -14,6 +14,12 @@
 
 $transition-fast: 0.1s ease-out;
 $transition-default: 0.3s ease-out;
+$overlay-blur: 10px;
+
+@mixin overlay-blur {
+  -webkit-backdrop-filter: blur($overlay-blur);
+  backdrop-filter: blur($overlay-blur);
+}
 
 @mixin hover-primary-button {
   transition: background-color $transition-default;

@@ -273,6 +273,7 @@
   justify-content: center;
   align-items: center;
   background-color: rgba(0, 0, 0, 0.4);
+  @include overlay-blur;
 }
 
 .success {
