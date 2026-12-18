@@ -209,6 +209,19 @@
     min-width: 0;
   }
 
+  .input-wrap {
+    flex: 0 1 429px;
+    min-width: 0;
+  }
+
+  .input-wrap-textarea {
+    flex-basis: 417px;
+
+    @include respond-to(lg) {
+      flex-grow: 1;
+    }
+  }
+
   .field-date {
     flex-basis: 222px;
   }
@@ -317,4 +330,64 @@
 
 .error-answer {
   margin: -4px 0 0 28px;
+}
+
+@include respond-to(sm) {
+  .field {
+    position: relative;
+  }
+
+  .input-row .btn-trash {
+    position: absolute;
+    top: -3px;
+    right: 0;
+  }
+
+  .input-row .input-wrap,
+  .input-row .field-date {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .field-head,
+  .answers-head,
+  .answers-foot,
+  .question-block .input-wrap {
+    width: 100%;
+  }
+
+  .answers {
+    align-items: stretch;
+  }
+
+  .answer-row {
+    flex-wrap: wrap;
+    max-width: none;
+
+    .answer-letter {
+      flex: 1 1 auto;
+      order: 1;
+    }
+
+    .btn-trash {
+      order: 2;
+    }
+
+    .input-wrap {
+      flex: 1 1 100%;
+      order: 3;
+    }
+  }
+
+  .error-answer {
+    margin-left: 0;
+  }
+
+  .answers-foot {
+    padding-left: 4px;
+  }
+
+  .category-dropdown {
+    margin-left: -10px;
+  }
 }

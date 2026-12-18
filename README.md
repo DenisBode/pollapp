@@ -23,7 +23,7 @@ These go beyond the required user stories:
 - **Several questions per survey:** Up to 5 questions per survey, each with 2 to 6 answers and an optional "Allow multiple answers" setting.
 - **Responsive design:** Layouts for desktop, tablet and phone. On small screens the results can be collapsed.
 - **Custom dropdown:** A reusable dropdown component in the Figma design with full keyboard support (arrow keys, Enter, Space, Escape).
-- **Form validation:** Custom validators reject blank input and end dates in the past. Fields have a maximum length.
+- **Form validation:** Custom validators reject blank input and end dates in the past. Text fields have a maximum length and show a character counter such as 23/100.
 - **Loading and error states:** "Loading…", an error message with "Try again", an empty state and "Survey not found."
 - **Central hover styles:** All hover states from Figma are SCSS mixins in one file and only apply on devices with a mouse.
 - **One vote per browser:** After a successful vote the survey is remembered in the local storage of the browser. The answers are then locked and "You have already voted." is shown.

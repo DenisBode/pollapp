@@ -88,6 +88,35 @@ export class CreateSurvey {
   }
 
   /**
+   * Builds the character counter of a text field.
+   * @param control The control of the field.
+   * @param max The maximum number of characters.
+   * @returns The current and the maximum length, for example "23/100".
+   */
+  counter(control: FormControl<string | null>, max: number): string {
+    return `${control.value?.length ?? 0}/${max}`;
+  }
+
+  /**
+   * Checks whether a text field contains text. Blanks alone do not count.
+   * @param control The control of the field.
+   * @returns True if the counter of the field should be shown.
+   */
+  hasText(control: FormControl<string | null>): boolean {
+    return (control.value ?? '').trim().length > 0;
+  }
+
+  /**
+   * Checks whether a text field has reached its maximum length.
+   * @param control The control of the field.
+   * @param max The maximum number of characters.
+   * @returns True if no more characters can be entered.
+   */
+  isFull(control: FormControl<string | null>, max: number): boolean {
+    return (control.value?.length ?? 0) >= max;
+  }
+
+  /**
    * Returns the placeholder of a field, or an empty text while placeholders are switched off.
    * @param text The placeholder text of the field.
    * @returns The text if SHOW_PLACEHOLDERS is true, otherwise ''.
