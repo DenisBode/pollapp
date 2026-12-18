@@ -101,7 +101,7 @@
               <button
                 class="btn-trash"
                 type="button"
-                [attr.aria-label]="qi === 0 ? 'Clear question' : 'Delete question'"
+                [attr.aria-label]="questions.length === 1 ? 'Clear question' : 'Delete question'"
                 (click)="deleteQuestion(qi)"
               ></button>
             </div>

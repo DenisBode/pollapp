@@ -140,11 +140,12 @@ export class CreateSurvey {
   }
 
   /**
-   * Trash icon of a question: the first question is only emptied, every other question is removed.
+   * Trash icon of a question: removes the question so the following ones move up.
+   * The only remaining question is emptied instead.
    * @param index Position of the question.
    */
   deleteQuestion(index: number): void {
-    if (index > 0) {
+    if (this.questions.length > 1) {
       this.questions.splice(index, 1);
       return;
     }
