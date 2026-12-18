@@ -140,6 +140,11 @@
   &:focus {
     background-color: $orange-light;
   }
+
+  &::placeholder {
+    color: $placeholder;
+    opacity: 1;
+  }
 }
 
 .field-date {

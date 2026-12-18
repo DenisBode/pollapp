@@ -19,6 +19,7 @@
             class="field-input"
             id="title"
             type="text"
+            placeholder="Enter a survey name"
             aria-required="true"
             [formControl]="title"
           />
@@ -124,6 +125,7 @@
                   class="field-input"
                   id="answer{{ qi }}-{{ ai }}"
                   type="text"
+                  [placeholder]="'Enter answer ' + letter(ai)"
                   aria-required="true"
                   [formControl]="answer"
                 />
@@ -169,7 +171,12 @@
           Describing text <span class="field-optional">(optional)</span>
         </label>
         <div class="input-row input-row-top">
-          <textarea class="field-input field-textarea" id="description" [formControl]="description"></textarea>
+          <textarea
+            class="field-input field-textarea"
+            id="description"
+            placeholder="Describe what your survey is about"
+            [formControl]="description"
+          ></textarea>
           <button
             class="btn-trash"
             type="button"
