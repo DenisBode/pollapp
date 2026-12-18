@@ -4,7 +4,7 @@
   <app-hero (openCreate)="showCreate.set(true)" />
   <app-survey-list />
   @if (showCreate()) {
-    <div class="overlay" (click)="showCreate.set(false)" (keydown.escape)="showCreate.set(false)">
+    <div class="overlay" (click)="showCreate.set(false)">
       <app-create-survey
         role="dialog"
         aria-modal="true"

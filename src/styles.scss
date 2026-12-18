@@ -7,12 +7,20 @@
   box-sizing: border-box;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
   background-color: $primary-purple;
   color: $white;
   font-family: 'Mulish', sans-serif;
+}
+
+body:has([role='dialog']) {
+  overflow: hidden;
 }
 
 h1,

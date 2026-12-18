@@ -7,6 +7,7 @@ import { SurveyList } from '../../components/survey-list/survey-list';
 
 /** Home screen: hero, survey list and the create form as overlay. */
 @Component({
+  host: { '(document:keydown.escape)': 'showCreate.set(false)' },
   imports: [Header, Hero, SurveyList, CreateSurvey],
   selector: 'app-home',
   styleUrl: './home.scss',
