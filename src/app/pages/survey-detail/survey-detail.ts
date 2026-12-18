@@ -5,6 +5,7 @@ import { RealtimeChannel } from '@supabase/supabase-js';
 import { Header } from '../../components/header/header';
 import { Option, Question } from '../../models/survey';
 import { Supabase } from '../../service/supabase';
+import { VotedSurveys } from '../../service/voted-surveys';
 import { answerLetter } from '../../utils/answer-letter';
 
 /** Detail page of a survey: voting on the left, live results on the right. */
@@ -16,12 +17,15 @@ import { answerLetter } from '../../utils/answer-letter';
 })
 export class SurveyDetail implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
+  private votedSurveys = inject(VotedSurveys);
   dbService = inject(Supabase);
 
   questions = signal<Question[]>([]);
   options = signal<Option[]>([]);
   selectedIds = signal<number[]>([]);
   showResults = signal(true);
+  saving = signal(false);
+  voteError = signal(false);
   letter = answerLetter;
 
   private surveyId = Number(this.route.snapshot.paramMap.get('id'));
@@ -29,6 +33,12 @@ export class SurveyDetail implements OnInit, OnDestroy {
 
   /** True if the end date of the survey has passed. Voting is then disabled. */
   isFinished = this.dbService.currentSurveyFinished;
+
+  /** True if the visitor has already voted on this survey in this browser. */
+  hasVoted = computed<boolean>(() => this.votedSurveys.hasVoted(this.surveyId));
+
+  /** True if voting is not possible: the survey has ended or the visitor has already voted. */
+  isLocked = computed<boolean>(() => this.isFinished() || this.hasVoted());
 
   /** Sum of all votes of the survey. */
   totalVotes = computed<number>(() =>
@@ -96,12 +106,12 @@ export class SurveyDetail implements OnInit, OnDestroy {
 
   /**
    * Selects or deselects an option. Single choice questions keep only one selected option.
-   * Does nothing if the survey has ended.
+   * Does nothing if voting is locked.
    * @param id The option that was clicked.
    * @param question The question the option belongs to.
    */
   toggleOption(id: number, question: Question): void {
-    if (this.isFinished()) return;
+    if (this.isLocked()) return;
     if (question.allow_multiple) {
       this.selectedIds.update((ids) =>
         ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id],
@@ -112,14 +122,33 @@ export class SurveyDetail implements OnInit, OnDestroy {
     }
   }
 
-  /** Saves one vote for every selected option, then reloads the results and clears the selection. */
+  /**
+   * Saves the selected votes and reloads the results. Votes that failed stay selected
+   * and an error is shown. Only if all votes were saved, the survey is remembered as voted.
+   * Does nothing while voting is locked or a save is still running.
+   */
   async completeSurvey(): Promise<void> {
-    if (this.selectedIds().length === 0 || this.isFinished()) return;
-    const chosen = this.options().filter((option) => this.selectedIds().includes(option.id));
-    for (const option of chosen) {
-      await this.dbService.addVote(option.id, option.votes);
-    }
+    if (this.selectedIds().length === 0 || this.isLocked() || this.saving()) return;
+    this.saving.set(true);
+    const failedIds = await this.saveVotes();
     await this.loadOptions();
-    this.selectedIds.set([]);
+    this.selectedIds.set(failedIds);
+    this.voteError.set(failedIds.length > 0);
+    if (failedIds.length === 0) this.votedSurveys.markVoted(this.surveyId);
+    this.saving.set(false);
+  }
+
+  /**
+   * Saves one vote for every selected option.
+   * @returns The ids of the options whose vote could not be saved.
+   */
+  private async saveVotes(): Promise<number[]> {
+    const chosen = this.options().filter((option) => this.selectedIds().includes(option.id));
+    const failedIds: number[] = [];
+    for (const option of chosen) {
+      const saved = await this.dbService.addVote(option.id, option.votes);
+      if (!saved) failedIds.push(option.id);
+    }
+    return failedIds;
   }
 }

@@ -2,15 +2,15 @@
 
 <main class="detail">
   @if (dbService.detailLoading()) {
-    <p class="state">Loading…</p>
+    <p class="state" role="status">Loading…</p>
   } @else if (dbService.detailError()) {
     <div class="state">
-      <p class="state-error">Could not load survey.</p>
+      <p class="state-error" role="alert">Could not load survey.</p>
       <button class="btn-retry" type="button" (click)="loadSurvey()">Try again</button>
     </div>
   } @else if (!dbService.currentSurvey()) {
     <div class="state">
-      <p class="state-error">Survey not found.</p>
+      <p class="state-error" role="alert">Survey not found.</p>
       <a class="btn-retry" routerLink="/">Back to start page</a>
     </div>
   } @else {
@@ -42,19 +42,19 @@
           <div class="question-block">
             <h2 class="question">{{ question.text }}</h2>
 
-            @if (question.allow_multiple && !isFinished()) {
+            @if (question.allow_multiple && !isLocked()) {
               <p class="hint">More than one answer is possible.</p>
             }
 
             <div class="answers">
               @for (option of optionsFor(question.id); track option.id) {
-                <label class="answer" [class.answer-disabled]="isFinished()">
+                <label class="answer" [class.answer-disabled]="isLocked()">
                   <input
                     class="answer-input"
                     [type]="question.allow_multiple ? 'checkbox' : 'radio'"
                     [name]="'question-' + question.id"
                     [checked]="selectedIds().includes(option.id)"
-                    [disabled]="isFinished()"
+                    [disabled]="isLocked()"
                     (change)="toggleOption(option.id, question)"
                   />
                   <span class="answer-letter">{{ letter($index) }}.</span>
@@ -66,17 +66,22 @@
         }
       </div>
 
-      @if (!isFinished()) {
+      @if (isFinished()) {
+        <p class="ended-hint" role="status">This survey has ended.</p>
+      } @else if (hasVoted()) {
+        <p class="ended-hint" role="status">You have already voted.</p>
+      } @else {
         <button
           class="btn-complete"
           type="button"
-          [disabled]="selectedIds().length === 0"
+          [disabled]="selectedIds().length === 0 || saving()"
           (click)="completeSurvey()"
         >
-          Complete survey
+          {{ saving() ? 'Saving…' : 'Complete survey' }}
         </button>
-      } @else {
-        <p class="ended-hint">This survey has ended.</p>
+        @if (voteError()) {
+          <p class="vote-error" role="alert">Your answers could not be saved. Please try again.</p>
+        }
       }
     </section>
 
@@ -103,7 +108,14 @@
               @for (option of optionsFor(question.id); track option.id) {
                 <div class="result-row">
                   <span class="result-letter">{{ letter($index) }}</span>
-                  <div class="bar">
+                  <div
+                    class="bar"
+                    role="meter"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    [attr.aria-valuenow]="percent(option)"
+                    [attr.aria-label]="option.text"
+                  >
                     <div class="bar-fill" [style.width.%]="percent(option)"></div>
                   </div>
                   <span class="result-percent">{{ percent(option) }}%</span>

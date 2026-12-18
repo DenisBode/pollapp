@@ -264,6 +264,14 @@
   font-weight: 700;
 }
 
+.vote-error {
+  align-self: flex-end;
+  margin-top: 8px;
+  color: $error-dark;
+  font-size: 14px;
+  font-weight: 600;
+}
+
 .answer-letter {
   font-weight: 700;
 }

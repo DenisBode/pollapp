@@ -107,8 +107,8 @@ export class Supabase {
       console.error('createQuestion', error);
       return null;
     }
-    await this.createOptions(data.survey_id, data.id, answers);
-    return data.id as number;
+    const saved = await this.createOptions(data.survey_id, data.id, answers);
+    return saved ? (data.id as number) : null;
   }
 
   /**
@@ -116,15 +116,17 @@ export class Supabase {
    * @param surveyId The survey the answers belong to.
    * @param questionId The question the answers belong to.
    * @param answers The answer texts.
+   * @returns True if the answers were saved.
    */
   private async createOptions(
     surveyId: number,
     questionId: number,
     answers: string[],
-  ): Promise<void> {
+  ): Promise<boolean> {
     const rows = answers.map((text) => ({ survey_id: surveyId, question_id: questionId, text }));
     const { error } = await this.supabase.from('options').insert(rows);
     if (error) console.error('createOptions', error);
+    return !error;
   }
 
   /**
@@ -167,14 +169,16 @@ export class Supabase {
    * Adds one vote to an option. Does nothing if the current survey has ended.
    * @param optionId The option that was chosen.
    * @param currentVotes The number of votes before this vote.
+   * @returns True if the vote was saved.
    */
-  async addVote(optionId: number, currentVotes: number): Promise<void> {
-    if (this.currentSurveyFinished()) return;
+  async addVote(optionId: number, currentVotes: number): Promise<boolean> {
+    if (this.currentSurveyFinished()) return false;
     const { error } = await this.supabase
       .from('options')
       .update({ votes: currentVotes + 1 })
       .eq('id', optionId);
     if (error) console.error('addVote', error);
+    return !error;
   }
 
   /**

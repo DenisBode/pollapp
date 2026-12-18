@@ -204,9 +204,19 @@
     <p class="required-hint">
       <span class="field-required" aria-hidden="true">*</span> Required field
     </p>
-    <button class="btn-publish" type="button" [disabled]="!canPublish()" (click)="publish()">
-      Publish
-    </button>
+    <div class="publish-area">
+      <button
+        class="btn-publish"
+        type="button"
+        [disabled]="!canPublish() || saving()"
+        (click)="publish()"
+      >
+        {{ saving() ? 'Publishing…' : 'Publish' }}
+      </button>
+      @if (saveError()) {
+        <p class="error" role="alert">Your survey could not be saved. Please try again.</p>
+      }
+    </div>
   </div>
 </section>
 

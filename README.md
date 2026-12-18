@@ -24,6 +24,8 @@ These go beyond the required user stories:
 - **Form validation:** Custom validators reject blank input and end dates in the past. Fields have a maximum length.
 - **Loading and error states:** "Loading…", an error message with "Try again", an empty state and "Survey not found."
 - **Central hover styles:** All hover states from Figma are SCSS mixins in one file and only apply on devices with a mouse.
+- **One vote per browser:** After a successful vote the survey is remembered in the local storage of the browser. The answers are then locked and "You have already voted." is shown.
+- **Save feedback:** "Publish" and "Complete survey" are locked while saving. If saving fails, an error message is shown.
 - **Clear buttons:** Trash icons empty a field or remove a question or an answer.
 
 ## Tech stack
@@ -154,7 +156,7 @@ The layout follows the Figma design of the Developer Akademie. Figma does not de
 
 ## Known limitations
 
-- **No login:** Surveys and votes are anonymous. A user can vote more than once.
+- **No login:** Surveys and votes are anonymous. The app remembers a vote only in the local storage of the browser, so a user can vote again from another browser or after clearing the storage.
 - **Concurrent votes:** A vote reads the current count and writes it back increased by one. Two votes at the same moment can result in only one being counted.
 - **Open write access:** The anonymous role may update `options`, which the voting needs. Anyone with the publishable key could change vote counts.
 - **Date picker:** The end date uses the native date picker of the browser, so its look differs between browsers.

@@ -40,6 +40,8 @@ export class CreateSurvey {
 
   closed = output<void>();
   showSuccess = signal(false);
+  saving = signal(false);
+  saveError = signal(false);
   newSurveyId: number | null = null;
   categoryOptions: DropdownOption[] = CATEGORIES.map((item) => ({ value: item, label: item }));
 
@@ -156,10 +158,17 @@ export class CreateSurvey {
     );
   }
 
-  /** Saves the survey and shows the success message. Does nothing while the form is invalid. */
+  /**
+   * Saves the survey and shows the success message, or an error if saving failed.
+   * Does nothing while the form is invalid or a save is still running.
+   */
   async publish(): Promise<void> {
-    if (!this.canPublish()) return;
+    if (!this.canPublish() || this.saving()) return;
+    this.saving.set(true);
+    this.saveError.set(false);
     const id = await this.dbService.createSurvey(this.buildSurvey(), this.buildQuestions());
+    this.saving.set(false);
+    this.saveError.set(id === null);
     if (id === null) return;
     this.resetForm();
     this.newSurveyId = id;
