@@ -264,3 +264,18 @@
     filter: brightness(0) invert(1);
   }
 }
+
+.error-slot {
+  min-height: 18px;
+  line-height: 18px;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity $transition-fast,
+    visibility $transition-fast;
+}
+
+.error-visible {
+  visibility: visible;
+  opacity: 1;
+}

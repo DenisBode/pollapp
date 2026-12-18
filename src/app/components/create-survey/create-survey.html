@@ -41,13 +41,13 @@
             (click)="clearField(title)"
           ></button>
         </div>
-        @if (title.invalid && title.touched) {
+        <span class="error error-slot" [class.error-visible]="title.invalid && title.touched">
           @if (title.hasError('maxlength')) {
-            <span class="error">Survey name can have at most {{ maxTitle }} characters.</span>
+            Survey name can have at most {{ maxTitle }} characters.
           } @else {
-            <span class="error">Please enter a survey name.</span>
+            Please enter a survey name.
           }
-        }
+        </span>
       </div>
 
       <div class="field-row">
@@ -70,9 +70,9 @@
               (click)="clearField(endDate)"
             ></button>
           </div>
-          @if (endDate.invalid && endDate.touched) {
-            <span class="error">End date must not be in the past.</span>
-          }
+          <span class="error error-slot" [class.error-visible]="endDate.invalid && endDate.touched">
+            End date must not be in the past.
+          </span>
         </div>
 
         <div class="field field-category">
@@ -85,9 +85,9 @@
             (selectedChange)="category.setValue($event)"
             (closed)="category.markAsTouched()"
           />
-          @if (category.invalid && category.touched) {
-            <span class="error">Please choose a category.</span>
-          }
+          <span class="error error-slot" [class.error-visible]="category.invalid && category.touched">
+            Please choose a category.
+          </span>
         </div>
       </div>
 
@@ -124,13 +124,16 @@
                 {{ counter(question.text, maxQuestion) }}
               </span>
             </div>
-            @if (question.text.invalid && question.text.touched) {
+            <span
+              class="error error-slot"
+              [class.error-visible]="question.text.invalid && question.text.touched"
+            >
               @if (question.text.hasError('maxlength')) {
-                <span class="error">A question can have at most {{ maxQuestion }} characters.</span>
+                A question can have at most {{ maxQuestion }} characters.
               } @else {
-                <span class="error">Please enter a question.</span>
+                Please enter a question.
               }
-            }
+            </span>
           </div>
 
           <div class="answers">
@@ -172,15 +175,16 @@
                   (click)="removeAnswer(question, ai)"
                 ></button>
               </div>
-              @if (answer.invalid && answer.touched) {
+              <span
+                class="error error-answer error-slot"
+                [class.error-visible]="answer.invalid && answer.touched"
+              >
                 @if (answer.hasError('maxlength')) {
-                  <span class="error error-answer">
-                    Answer {{ letter(ai) }} can have at most {{ maxAnswer }} characters.
-                  </span>
+                  Answer {{ letter(ai) }} can have at most {{ maxAnswer }} characters.
                 } @else {
-                  <span class="error error-answer">Please enter answer {{ letter(ai) }}.</span>
+                  Please enter answer {{ letter(ai) }}.
                 }
-              }
+              </span>
             }
 
             <div class="answers-foot">
@@ -229,9 +233,12 @@
             (click)="clearField(description)"
           ></button>
         </div>
-        @if (description.invalid && description.touched) {
-          <span class="error">The description can have at most {{ maxDescription }} characters.</span>
-        }
+        <span
+          class="error error-slot"
+          [class.error-visible]="description.invalid && description.touched"
+        >
+          The description can have at most {{ maxDescription }} characters.
+        </span>
       </div>
 
       @if (questions.length < maxQuestions) {
