@@ -100,15 +100,15 @@
 
 .panel {
   display: grid;
-  grid-template-columns: 464px 1fr;
+  grid-template-columns: repeat(2, minmax(0, 464px));
   align-items: start;
   column-gap: 64px;
   row-gap: 16px;
-  padding: 48px 40px 64px 32px;
+  padding: 48px 24px 64px;
   border-radius: 0 80px 0 0;
   background-color: $overlay-purple;
 
-  @include respond-to(lg) {
+  @include respond-to(xl) {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -127,7 +127,7 @@
 }
 
 .panel .field-row {
-  @include respond-to(lg) {
+  @include respond-to(xl) {
     display: contents;
   }
 }
@@ -136,7 +136,7 @@
   grid-column: 1;
   grid-row: 1;
 
-  @include respond-to(lg) {
+  @include respond-to(xl) {
     order: 1;
   }
 }
@@ -147,13 +147,13 @@
 }
 
 .field-category {
-  @include respond-to(lg) {
+  @include respond-to(xl) {
     order: 2;
   }
 }
 
 .field-enddate {
-  @include respond-to(lg) {
+  @include respond-to(xl) {
     order: 3;
   }
 }
@@ -162,26 +162,23 @@
   grid-column: 2;
   grid-row: 1 / span 2;
 
-  @include respond-to(lg) {
+  @include respond-to(xl) {
     order: 4;
   }
 }
 
 .question-block {
-  grid-column: 1;
-
-  @include respond-to(lg) {
+  @include respond-to(xl) {
     order: 5;
   }
 }
 
 .panel .btn-next-question,
 .panel .question-limit {
-  grid-column: 2;
-  grid-row: 3;
+  grid-column: 1;
   justify-self: start;
 
-  @include respond-to(lg) {
+  @include respond-to(xl) {
     order: 6;
     align-self: center;
   }
@@ -217,7 +214,7 @@
   .input-wrap-textarea {
     flex-basis: 417px;
 
-    @include respond-to(lg) {
+    @include respond-to(xl) {
       flex-grow: 1;
     }
   }
@@ -229,7 +226,7 @@
   .field-textarea {
     flex-basis: 417px;
 
-    @include respond-to(lg) {
+    @include respond-to(xl) {
       flex-grow: 1;
     }
   }
@@ -325,7 +322,7 @@
 }
 
 .question-limit {
-  margin-top: 40px;
+  margin-top: 32px;
 }
 
 .error-answer {
