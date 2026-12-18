@@ -61,12 +61,15 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1); // federt kurz ueber das Ziel h
   margin-top: 24px;
   font-size: 24px;
   font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
 
   @include respond-to(sm) {
     order: 3;
     align-self: stretch;
     margin-top: 0;
     font-size: 18px;
+    line-height: normal;
   }
 }
 

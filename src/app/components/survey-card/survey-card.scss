@@ -83,9 +83,12 @@ a {
 
   .card-title {
     font-size: 26px;
+    line-height: 1;
+    letter-spacing: 0;
 
     @include respond-to(sm) {
       font-size: 20px;
+      line-height: normal;
     }
   }
 
