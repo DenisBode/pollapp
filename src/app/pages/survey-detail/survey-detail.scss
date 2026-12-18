@@ -127,6 +127,11 @@
 
   @include respond-to(lg) {
     display: flex;
+    margin-right: 30px;
+  }
+
+  @include respond-to(sm) {
+    margin-right: 20px;
   }
 }
 
