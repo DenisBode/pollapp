@@ -1,15 +1,13 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CATEGORIES } from '../../constants/categories';
+import { DAY_MS, SOON_DAYS } from '../../constants/survey-time';
 import { Survey } from '../../models/survey';
 import { Supabase } from '../../service/supabase';
 import { Dropdown, DropdownOption } from '../dropdown/dropdown';
 import { SurveyCard } from '../survey-card/survey-card';
 
-/** Surveys ending within this many days count as "ending soon". */
-const SOON_DAYS = 7;
-
-/** Milliseconds of one day. */
-const DAY_MS = 24 * 60 * 60 * 1000;
+/** Maximum number of surveys shown under "Ending soon". */
+const SOON_LIMIT = 3;
 
 /** Value of the dropdown entry that shows all categories. */
 const ALL_CATEGORIES = 'all';
@@ -47,14 +45,15 @@ export class SurveyList implements OnInit {
     return surveys.filter((survey) => survey.category === category);
   });
 
-  /** Running surveys that end within SOON_DAYS, earliest end date first. */
+  /** The SOON_LIMIT running surveys that end first within SOON_DAYS, earliest end date first. */
   endingSoon = computed<Survey[]>(() => {
     const now = Date.now();
     const limit = now + SOON_DAYS * DAY_MS;
     return this.dbService
       .surveys()
       .filter((survey) => this.endsBetween(survey, now, limit))
-      .sort((a, b) => new Date(a.end_date!).getTime() - new Date(b.end_date!).getTime());
+      .sort((a, b) => new Date(a.end_date!).getTime() - new Date(b.end_date!).getTime())
+      .slice(0, SOON_LIMIT);
   });
 
   /** Loads the surveys when the list is shown. */

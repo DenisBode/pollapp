@@ -1,10 +1,8 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { DAY_MS } from '../../constants/survey-time';
 import { Survey } from '../../models/survey';
-
-/** Milliseconds of one day. */
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** Card for one survey, as large "ending soon" card or as list card. Links to the detail page. */
 @Component({
