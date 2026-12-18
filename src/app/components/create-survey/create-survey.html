@@ -96,6 +96,7 @@
               class="field-input"
               id="question{{ qi }}"
               type="text"
+              placeholder="Choose the activities you prefer"
               aria-required="true"
               [formControl]="question.text"
             />
@@ -146,12 +147,17 @@
               }
             }
 
-            @if (question.answers.length < maxAnswers) {
-              <button class="btn-add-answer" type="button" (click)="addAnswer(question)">
-                Add answer
-                <img src="img/add-circle.png" alt="" />
-              </button>
-            }
+            <div class="answers-foot">
+              @if (question.answers.length < maxAnswers) {
+                <button class="btn-add-answer" type="button" (click)="addAnswer(question)">
+                  Add answer
+                  <img src="img/add-circle.png" alt="" />
+                </button>
+              }
+              @if (question.answers.length > minAnswers) {
+                <span class="answers-hint">You can add up to {{ maxAnswers }} answer fields.</span>
+              }
+            </div>
           </div>
         </div>
       }

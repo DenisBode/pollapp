@@ -192,11 +192,28 @@
 
 
 // Tertiary Button: unterstrichener Textlink mit Plus
+// Zeile unter den Antworten: "Add answer" links, Hinweis zur Obergrenze rechts
+.answers-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 16px;
+  width: 429px;
+  max-width: 100%;
+  margin-top: 8px;
+  padding-left: 28px;
+}
+
+.answers-hint {
+  margin-left: auto;
+  font-size: 12px;
+}
+
 .btn-add-answer {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 8px 0 0 28px;
   padding: 4px 8px;
   border: unset;
   background: none;
