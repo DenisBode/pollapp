@@ -4,7 +4,7 @@ A survey app built with Angular and Supabase. Users can browse surveys, create t
 
 This is a school project of the Developer Akademie.
 
-**Live demo:** `<ADD LIVE LINK HERE>`
+**Live demo:** <https://denisbode.developerakademie.net/angular-projects/pollapp/>
 
 ## Features
 
@@ -136,6 +136,16 @@ For test data, run `docs/seed-testdata.sql` afterwards. It adds 13 surveys with 
 | `npm run build` | Builds the app into `dist/`                   |
 | `npm run watch` | Rebuilds on every change (development build)  |
 | `npm test`      | Runs the unit tests with Vitest (none yet)    |
+
+## Deployment
+
+The app is hosted in the subfolder `/angular-projects/pollapp/`. Build it with the matching base path:
+
+```bash
+npx ng build --base-href /angular-projects/pollapp/
+```
+
+Upload the content of `dist/pollapp/browser/` to that folder, including the hidden file `.htaccess`. It comes from `public/.htaccess` and sends all unknown paths to `index.html`, so that a reload on a route like `/survey/5` works. For another folder, change `RewriteBase` in `public/.htaccess` and the base path of the build.
 
 ## Project structure
 
