@@ -101,7 +101,7 @@ create table public.options (
   survey_id bigint not null references public.surveys (id) on delete cascade,
   question_id bigint references public.questions (id) on delete cascade,
   text text not null,
-  votes int not null default 0
+  votes bigint not null default 0
 );
 
 alter table public.surveys enable row level security;

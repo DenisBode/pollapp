@@ -47,6 +47,8 @@ create policy "questions insert for anon"
   to anon
   with check (true);
 
+grant select, insert on public.questions to anon;
+
 commit;
 
 -- Kontrolle danach (optional, einzeln ausfuehren):
