@@ -78,7 +78,8 @@
         <div class="field field-category">
           <app-dropdown
             class="category-dropdown"
-            label="Choose category *"
+            label="Choose category"
+            [required]="true"
             [options]="categoryOptions"
             [selected]="category.value ?? ''"
             (selectedChange)="category.setValue($event)"

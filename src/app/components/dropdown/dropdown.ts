@@ -30,6 +30,7 @@ export class Dropdown {
   options = input.required<DropdownOption[]>();
   selected = input<string>('');
   emptyValue = input<string>('');
+  required = input<boolean>(false);
 
   selectedChange = output<string>();
   closed = output<void>();

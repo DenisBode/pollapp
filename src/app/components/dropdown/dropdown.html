@@ -9,7 +9,12 @@
   (click)="toggle()"
   (keydown)="onButtonKeydown($event)"
 >
-  {{ label() }}
+  <span>
+    {{ label() }}
+    @if (required()) {
+      <span class="dropdown-required" aria-hidden="true">*</span>
+    }
+  </span>
   <span class="dropdown-arrow"></span>
 </button>
 
