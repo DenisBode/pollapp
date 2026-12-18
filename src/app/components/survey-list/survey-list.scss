@@ -24,11 +24,10 @@
   color: $primary-orange;
 
   @include respond-to(md) {
-    font-size: 56px;
+    font-size: fluid(40px, 72px);
   }
 
   @include respond-to(sm) {
-    font-size: 40px;
     text-align: center;
   }
 }
@@ -43,30 +42,36 @@
   font-size: 32px;
   font-weight: 500;
 
-  @include respond-to(sm) {
-    font-size: 24px;
+  @include respond-to(md) {
+    font-size: fluid(24px, 32px);
   }
 }
 
 .soon-cards {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
   gap: 32px;
 
-  @include respond-to(sm) {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
+  > * {
+    flex: 0 1 321px;
+    min-width: 230px;
+    container-type: inline-size;
+  }
+
+  @include respond-to(lg) {
     gap: 16px;
-    margin-inline: -$page-gutter-sm;
-    padding: 0 $page-gutter-sm 8px;
+  }
+
+  @include respond-to(md) {
+    justify-content: flex-start;
+    margin-inline: calc(-1 * #{$page-gutter-fluid});
+    padding: 0 $page-gutter-fluid 8px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: $page-gutter-sm;
+    scroll-padding-inline: $page-gutter-fluid;
     scrollbar-width: none;
 
     > * {
-      flex-shrink: 0;
       scroll-snap-align: start;
     }
   }

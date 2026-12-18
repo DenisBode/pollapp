@@ -1,9 +1,24 @@
+@use 'sass:math';
 @use '../../../styles/colors' as *;
 @use '../../../styles/interactions' as *;
 @use '../../../styles/breakpoints' as *;
 
 $move-duration: 0.5s;
 $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
+$visual-width: 426px;
+$visual-height: 420px;
+
+@function across($pixels) {
+  @return math.percentage(math.div($pixels, $visual-width));
+}
+
+@function down($pixels) {
+  @return math.percentage(math.div($pixels, $visual-height));
+}
+
+@function shift($x, $y, $width, $height: $width) {
+  @return translate(math.percentage(math.div($x, $width)), math.percentage(math.div($y, $height)));
+}
 
 .hero {
   display: flex;
@@ -15,8 +30,8 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
     gap: 40px;
   }
 
-  @include respond-to(sm) {
-    gap: 24px;
+  @include respond-to(md) {
+    gap: fluid(24px, 40px);
   }
 }
 
@@ -44,13 +59,12 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   @include respond-to(md) {
-    font-size: 64px;
+    font-size: fluid(48px, 80px);
   }
 
   @include respond-to(sm) {
     order: 1;
     align-self: flex-start;
-    font-size: 48px;
   }
 }
 
@@ -62,12 +76,15 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
   line-height: 1;
   letter-spacing: 0;
 
+  @include respond-to(md) {
+    font-size: fluid(18px, 24px);
+    line-height: 24px;
+  }
+
   @include respond-to(sm) {
     order: 3;
     align-self: stretch;
     margin-top: 0;
-    font-size: 18px;
-    line-height: normal;
   }
 }
 
@@ -102,14 +119,15 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
 .visual {
   position: relative;
   flex-shrink: 0;
-  width: 426px;
-  height: 420px;
+  width: $visual-width;
+  aspect-ratio: math.div($visual-width, $visual-height);
+
+  @include respond-to(md) {
+    width: fluid(298px, $visual-width);
+  }
 
   @include respond-to(sm) {
     order: 2;
-    margin-bottom: -126px;
-    transform: scale(0.7);
-    transform-origin: top center;
   }
 }
 
@@ -118,7 +136,7 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
   top: 0;
   left: 0;
   z-index: 1;
-  width: 420px;
+  width: across(420px);
 }
 
 .visual-part {
@@ -133,54 +151,54 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .visual-square {
-  top: 172px;
-  left: 119px;
+  top: down(172px);
+  left: across(119px);
   z-index: 0;
-  width: 26px;
+  width: across(26px);
 }
 
 .visual-circle-light {
-  top: 219px;
-  left: 303px;
+  top: down(219px);
+  left: across(303px);
   z-index: 0;
-  width: 39px;
+  width: across(39px);
 }
 
 .visual-circle-purple {
-  top: 288px;
-  left: 101px;
-  width: 30px;
+  top: down(288px);
+  left: across(101px);
+  width: across(30px);
 }
 
 .visual-dot {
-  top: 68px;
-  left: 359px;
-  width: 29px;
+  top: down(68px);
+  left: across(359px);
+  width: across(29px);
 }
 
 .visual-check {
-  top: 258px;
-  left: 277px;
+  top: down(258px);
+  left: across(277px);
   z-index: 0;
-  width: 80px;
+  width: across(80px);
 }
 
 .visual-bubble {
-  top: 97px;
-  left: 76px;
-  width: 105px;
+  top: down(97px);
+  left: across(76px);
+  width: across(105px);
 }
 
 .visual-question {
-  top: 4px;
-  left: 307px;
-  width: 76px;
+  top: down(4px);
+  left: across(307px);
+  width: across(76px);
 }
 
 .visual-star {
-  top: 310px;
-  left: 48px;
-  width: 75px;
+  top: down(310px);
+  left: across(48px);
+  width: across(75px);
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -219,38 +237,38 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
   .visual:hover {
     .visual-check {
       z-index: 2;
-      transform: translate(49px, -3px) scale(1.18);
+      transform: shift(49px, -3px, 80px, 81px) scale(1.18);
       transition:
         transform $move-duration $move-easing,
         z-index 0s ($move-duration * 0.4);
     }
 
     .visual-bubble {
-      transform: translate(-62px, -38px) scale(1.65);
+      transform: shift(-62px, -38px, 105px, 69px) scale(1.65);
     }
 
     .visual-question {
-      transform: translate(-6px, -2px);
+      transform: shift(-6px, -2px, 76px, 86px);
     }
 
     .visual-star {
-      transform: translate(-11px, 2px);
+      transform: shift(-11px, 2px, 75px, 73px);
     }
 
     .visual-square {
-      transform: translate(-14px, -22px) rotate(10deg);
+      transform: shift(-14px, -22px, 26px) rotate(10deg);
     }
 
     .visual-circle-light {
-      transform: translate(32px, 23px);
+      transform: shift(32px, 23px, 39px);
     }
 
     .visual-circle-purple {
-      transform: translate(-80px, 84px);
+      transform: shift(-80px, 84px, 30px);
     }
 
     .visual-dot {
-      transform: translate(11px, 5px);
+      transform: shift(11px, 5px, 29px);
     }
   }
 }

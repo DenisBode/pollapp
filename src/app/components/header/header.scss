@@ -10,9 +10,12 @@
   padding-top: 39px;
   @include page-width;
 
+  @include respond-to(md) {
+    padding-top: fluid(20px, 39px);
+  }
+
   @include respond-to(sm) {
     align-items: center;
-    padding-top: 20px;
   }
 }
 
@@ -27,9 +30,10 @@
   width: 69px;
   height: 50px;
 
-  @include respond-to(sm) {
-    width: 48px;
-    height: 35px;
+  @include respond-to(md) {
+    width: fluid(48px, 69px);
+    height: auto;
+    aspect-ratio: 69 / 50;
   }
 }
 

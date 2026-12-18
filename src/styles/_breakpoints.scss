@@ -1,4 +1,5 @@
 @use 'sass:map';
+@use 'sass:math';
 
 $breakpoints: (
   xl: 1200px,
@@ -9,6 +10,16 @@ $breakpoints: (
 
 $page-gutter: 24px;
 $page-gutter-sm: 16px;
+$fluid-from: 375px;
+$fluid-to: 768px;
+
+@function fluid($min, $max, $from: $fluid-from, $to: $fluid-to) {
+  $slope: math.div($max - $min, $to - $from);
+  $start: $min - $slope * $from;
+  @return clamp(#{$min}, calc(#{$start} + #{$slope * 100vw}), #{$max});
+}
+
+$page-gutter-fluid: fluid($page-gutter-sm, $page-gutter);
 
 @mixin respond-to($name) {
   @media (max-width: map.get($breakpoints, $name)) {
@@ -17,10 +28,6 @@ $page-gutter-sm: 16px;
 }
 
 @mixin page-width($max: 1218px) {
-  width: min(#{$max}, calc(100% - #{2 * $page-gutter}));
+  width: min(#{$max}, calc(100% - 2 * #{$page-gutter-fluid}));
   margin-inline: auto;
-
-  @include respond-to(sm) {
-    width: calc(100% - #{2 * $page-gutter-sm});
-  }
 }
