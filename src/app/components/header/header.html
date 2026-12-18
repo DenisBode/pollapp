@@ -1,5 +1,5 @@
 <header class="header" [class.header-light]="theme() === 'light'">
-  <a class="header-logo" routerLink="/">
+  <a class="header-logo" routerLink="/" (click)="onLogoClick()">
     <img
       class="header-icon"
       [src]="theme() === 'light' ? 'img/logo-icon-dark.png' : 'img/logo-icon.png'"
@@ -15,3 +15,7 @@
     </a>
   }
 </header>
+
+@if (showStats()) {
+  <app-poll-stats (closed)="showStats.set(false)" />
+}

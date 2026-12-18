@@ -1,0 +1,39 @@
+<div class="stats-overlay" (click)="closed.emit()">
+  <section
+    class="stats"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="poll-stats-title"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="stats-head">
+      <h2 class="stats-title" id="poll-stats-title">Poll stats</h2>
+      <button
+        #closeButton
+        class="stats-close"
+        type="button"
+        aria-label="Close poll stats"
+        (click)="closed.emit()"
+      >
+        <img src="img/close.svg" alt="" />
+      </button>
+    </div>
+
+    @if (stats(); as counts) {
+      <dl class="stats-list">
+        <dt>Surveys</dt>
+        <dd>{{ counts.surveys }}</dd>
+        <dt>Questions</dt>
+        <dd>{{ counts.questions }}</dd>
+        <dt>Answers</dt>
+        <dd>{{ counts.options }}</dd>
+        <dt>Ending soon</dt>
+        <dd>{{ counts.endingSoon }}</dd>
+        <dt>Past</dt>
+        <dd>{{ counts.past }}</dd>
+      </dl>
+    } @else {
+      <p class="stats-loading">Loading…</p>
+    }
+  </section>
+</div>
