@@ -2,6 +2,7 @@ import { Component, inject, output, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CATEGORIES } from '../../constants/categories';
+import { SHOW_PLACEHOLDERS } from '../../constants/placeholders';
 import { NewQuestion, Survey } from '../../models/survey';
 import { Supabase } from '../../service/supabase';
 import { answerLetter } from '../../utils/answer-letter';
@@ -82,6 +83,15 @@ export class CreateSurvey {
     return new FormControl('', {
       validators: [Validators.required, notBlank, Validators.maxLength(MAX_ANSWER)],
     });
+  }
+
+  /**
+   * Returns the placeholder of a field, or an empty text while placeholders are switched off.
+   * @param text The placeholder text of the field.
+   * @returns The text if SHOW_PLACEHOLDERS is true, otherwise ''.
+   */
+  placeholder(text: string): string {
+    return SHOW_PLACEHOLDERS ? text : '';
   }
 
   /**

@@ -19,7 +19,7 @@
             class="field-input"
             id="title"
             type="text"
-            placeholder="Enter a survey name"
+            [placeholder]="placeholder('Enter a survey name')"
             aria-required="true"
             [formControl]="title"
           />
@@ -97,7 +97,7 @@
               class="field-input"
               id="question{{ qi }}"
               type="text"
-              placeholder="Enter your question"
+              [placeholder]="placeholder('Enter your question')"
               aria-required="true"
               [formControl]="question.text"
             />
@@ -125,7 +125,7 @@
                   class="field-input"
                   id="answer{{ qi }}-{{ ai }}"
                   type="text"
-                  [placeholder]="'Enter answer ' + letter(ai)"
+                  [placeholder]="placeholder('Enter answer ' + letter(ai))"
                   aria-required="true"
                   [formControl]="answer"
                 />
@@ -174,7 +174,7 @@
           <textarea
             class="field-input field-textarea"
             id="description"
-            placeholder="Describe what your survey is about"
+            [placeholder]="placeholder('Describe what your survey is about')"
             [formControl]="description"
           ></textarea>
           <button
