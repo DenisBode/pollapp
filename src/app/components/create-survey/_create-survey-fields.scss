@@ -114,6 +114,11 @@
   font-weight: 700;
 }
 
+// Stern an Pflichtfeldern (nicht in Figma)
+.field-required {
+  color: $primary-orange;
+}
+
 .field-optional {
   font-weight: 500; // Figma: Regular 400, lokal noch nicht eingebunden
 }

@@ -13,9 +13,15 @@
   <div class="panel">
     <div class="panel-col">
       <div class="field field-title">
-        <label class="field-label" for="title">Survey name</label>
+        <label class="field-label" for="title">Survey name <span class="field-required" aria-hidden="true">*</span></label>
         <div class="input-row">
-          <input class="field-input" id="title" type="text" [formControl]="title" />
+          <input
+            class="field-input"
+            id="title"
+            type="text"
+            aria-required="true"
+            [formControl]="title"
+          />
           <button
             class="btn-trash"
             type="button"
@@ -60,7 +66,7 @@
         <div class="field field-category">
           <app-dropdown
             class="category-dropdown"
-            label="Choose category"
+            label="Choose category *"
             [options]="categoryOptions"
             [selected]="category.value ?? ''"
             (selectedChange)="category.setValue($event)"
@@ -76,7 +82,9 @@
         <div class="question-block">
           <div class="field">
             <div class="field-head">
-              <label class="field-label" for="question{{ qi }}">{{ qi + 1 }}. Question</label>
+              <label class="field-label" for="question{{ qi }}">
+                {{ qi + 1 }}. Question <span class="field-required" aria-hidden="true">*</span>
+              </label>
               <button
                 class="btn-trash"
                 type="button"
@@ -84,7 +92,13 @@
                 (click)="deleteQuestion(qi)"
               ></button>
             </div>
-            <input class="field-input" id="question{{ qi }}" type="text" [formControl]="question.text" />
+            <input
+              class="field-input"
+              id="question{{ qi }}"
+              type="text"
+              aria-required="true"
+              [formControl]="question.text"
+            />
             @if (question.text.invalid && question.text.touched) {
               @if (question.text.hasError('maxlength')) {
                 <span class="error">A question can have at most {{ maxQuestion }} characters.</span>
@@ -96,7 +110,7 @@
 
           <div class="answers">
             <div class="answers-head">
-              <span class="field-label">Answers</span>
+              <span class="field-label">Answers <span class="field-required" aria-hidden="true">*</span></span>
               <label class="multiple">
                 <input class="multiple-input" type="checkbox" [formControl]="question.allowMultiple" />
                 Allow multiple answers.
@@ -105,7 +119,13 @@
             @for (answer of question.answers; track answer; let ai = $index) {
               <div class="answer-row">
                 <label class="answer-letter" for="answer{{ qi }}-{{ ai }}">{{ letter(ai) }}.</label>
-                <input class="field-input" id="answer{{ qi }}-{{ ai }}" type="text" [formControl]="answer" />
+                <input
+                  class="field-input"
+                  id="answer{{ qi }}-{{ ai }}"
+                  type="text"
+                  aria-required="true"
+                  [formControl]="answer"
+                />
                 <button
                   class="btn-trash"
                   type="button"
@@ -168,6 +188,9 @@
   </div>
 
   <div class="create-foot">
+    <p class="required-hint">
+      <span class="field-required" aria-hidden="true">*</span> Required field
+    </p>
     <button class="btn-publish" type="button" [disabled]="!canPublish()" (click)="publish()">
       Publish
     </button>

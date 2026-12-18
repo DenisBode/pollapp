@@ -240,12 +240,19 @@
 // Primary Button unten rechts
 .create-foot {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
 
   // Figma mobil: Publish mittig
   @include respond-to(sm) {
-    justify-content: center;
+    flex-direction: column;
   }
+}
+
+// Erklaerung zum Stern an den Pflichtfeldern (nicht in Figma)
+.required-hint {
+  font-size: 16px;
 }
 
 .btn-publish {
