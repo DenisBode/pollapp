@@ -84,6 +84,10 @@
   background-color: $purple-light;
 }
 
+.dropdown-label {
+  white-space: nowrap;
+}
+
 .dropdown-required {
   color: $primary-orange;
 }

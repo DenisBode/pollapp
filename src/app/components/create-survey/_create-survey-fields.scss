@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  margin-top: 40px;
+  margin-top: 24px;
 }
 
 .field-head,
@@ -82,7 +82,7 @@
   align-items: center;
   align-self: flex-start;
   gap: 8px;
-  margin-top: 32px;
+  margin-top: 24px;
   padding: 6px 12px;
   border: unset;
   border-radius: 10px;
@@ -266,8 +266,8 @@
 }
 
 .error-slot {
-  min-height: 18px;
-  line-height: 18px;
+  min-height: 16px;
+  line-height: 16px;
   visibility: hidden;
   opacity: 0;
   transition:
