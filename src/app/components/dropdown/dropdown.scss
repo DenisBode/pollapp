@@ -57,7 +57,7 @@
   padding: 0 10px;
   color: $primary-orange;
   font-size: 14px;
-  font-weight: 500; // Figma: Regular 400, lokal noch nicht eingebunden
+  font-weight: 400;
 }
 
 // Menue: weiss, Radius 6, 206 px, ueber dem restlichen Inhalt
@@ -82,7 +82,7 @@
   border-radius: 6px;
   color: $primary-purple;
   font-size: 14px;
-  font-weight: 500; // Figma: Regular 400, lokal noch nicht eingebunden
+  font-weight: 400;
   cursor: pointer;
   @include hover-dropdown-option;
 }

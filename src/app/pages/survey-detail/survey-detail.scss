@@ -216,7 +216,7 @@
   padding-left: 26px;
   color: $primary-purple;
   font-size: 14px;
-  font-weight: 500; // Figma: Regular 400, lokal noch nicht eingebunden
+  font-weight: 400;
 }
 
 // Schritt 4: Antworten mit Checkbox
@@ -261,7 +261,7 @@
 }
 
 .answer-text {
-  font-weight: 500; // Figma: Regular 400, lokal noch nicht eingebunden
+  font-weight: 400;
 }
 
 // Schritt 5: Button "Complete survey" (Figma: Secondary Button, Hover 30 % -> 60 %)
@@ -337,7 +337,7 @@
 .result-percent {
   color: $percent-orange;
   font-size: 14px;
-  font-weight: 700; // Figma: ExtraBold 800, lokal noch nicht eingebunden
+  font-weight: 800;
 }
 
 // Lade-, Fehler- und "nicht gefunden"-Zustand (nicht in Figma, schlicht gehalten)
