@@ -1,26 +1,21 @@
 @use 'sass:map';
 
-// Zentrale Breakpoints. Desktop (Figma 1440) ist der Ausgangspunkt,
-// darunter wird schrittweise angepasst (max-width).
 $breakpoints: (
-  xl: 1200px, // kleiner Desktop / Laptop
-  lg: 1024px, // Tablet quer
-  md: 768px, // Tablet hoch
-  sm: 640px, // Smartphone
+  xl: 1200px,
+  lg: 1024px,
+  md: 768px,
+  sm: 640px,
 );
 
-// Seitenrand links/rechts, sobald der Inhalt nicht mehr in 1218px passt (eigene Annahme)
 $page-gutter: 24px;
 $page-gutter-sm: 16px;
 
-// Beispiel: .x { @include respond-to(md) { ... } }  -> gilt bis einschliesslich 768px
 @mixin respond-to($name) {
   @media (max-width: map.get($breakpoints, $name)) {
     @content;
   }
 }
 
-// Inhaltsbreite: max. $max, sonst volle Breite minus Seitenrand
 @mixin page-width($max: 1218px) {
   width: min(#{$max}, calc(100% - #{2 * $page-gutter}));
   margin-inline: auto;

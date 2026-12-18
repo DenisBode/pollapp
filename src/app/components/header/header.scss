@@ -40,12 +40,10 @@
   color: $primary-orange;
 }
 
-// Detailseite: Logo-Schrift dunkel (Figma Logo "Purple dark")
 .header-light .header-title {
   color: $primary-purple;
 }
 
-// Primary Button wie "New survey" im Hero
 .btn-create {
   padding: 12px 16px;
   border-radius: 10px;
@@ -57,7 +55,6 @@
   text-decoration: none;
   @include hover-primary-button;
 
-  // Figma mobil zeigt im Header nur das Logo
   @include respond-to(sm) {
     display: none;
   }

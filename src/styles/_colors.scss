@@ -1,32 +1,31 @@
-$primary-purple: #35273a; // Haupttext, Rahmen, Icons
-$primary-orange: #ffb770; // Buttons, Akzente
-$secondary-orange: #ffcfa1; // Hover, Flaechen
-$bg-card: #faf5fe; // Karten-Hintergrund
+$primary-purple: #35273a;
+$primary-orange: #ffb770;
+$secondary-orange: #ffcfa1;
+$bg-card: #faf5fe;
 
 $white: #ffffff;
-$off-white: #fefdff; // Input-Felder, Text auf dunklem Grund
-$text-dark: #221227; // Ueberschriften, Labels, Status
-$headline-orange: #ee9236; // Hervorgehobene Headlines
-$percent-orange: #d79451; // Prozentwerte in der Auswertung
-$orange-light: #fee9d4; // Overlay, Filter-Button, Draft-Zustand
-$purple-light: #f4e9fb; // Hover / on press
-$grey-light: #ededed; // Balken-Hintergrund der Auswertung
+$off-white: #fefdff;
+$text-dark: #221227;
+$headline-orange: #ee9236;
+$percent-orange: #d79451;
+$orange-light: #fee9d4;
+$purple-light: #f4e9fb;
+$grey-light: #ededed;
 
-$overlay-purple: rgba(142, 112, 153, 0.16); // #8e7099 @16% (auch 10%)
+$overlay-purple: rgba(142, 112, 153, 0.16);
 $primary-orange-30: rgba(255, 183, 112, 0.3);
-$shadow-purple-30: rgba(41, 6, 87, 0.3); // #290657 @30%
-$card-list-bg: rgba(217, 217, 217, 0.08); // #d9d9d9 @8%, Listenkarte
-$shadow-dark-25: rgba(0, 0, 0, 0.25); // Schatten bald endende Karten
-$error: #ff8a7a; // Fehlermeldungen, nicht in Figma definiert
-$error-dark: #c0392b; // Fehlermeldung auf hellem Grund (Detailseite), nicht in Figma, Kontrast ca. 5:1
-$survey-box-bg: rgba(142, 112, 153, 0.1); // #8e7099 @10%, Umfrage-Box Detailseite
+$shadow-purple-30: rgba(41, 6, 87, 0.3);
+$card-list-bg: rgba(217, 217, 217, 0.08);
+$shadow-dark-25: rgba(0, 0, 0, 0.25);
+$error: #ff8a7a;
+$error-dark: #c0392b;
+$survey-box-bg: rgba(142, 112, 153, 0.1);
 
-// Hover-Zustaende laut Figma
-$primary-orange-60: rgba(255, 183, 112, 0.6); // Secondary Button Hover
-$secondary-orange-40: rgba(255, 207, 161, 0.4); // Antwortzeile Hover
-$card-list-bg-hover: rgba(217, 217, 217, 0.16); // #d9d9d9 @16%, Listenkarte Hover
-$bg-card-20: rgba(250, 245, 254, 0.2); // #faf5fe @20%, Tertiary Button Hover
-$secondary-orange-60: rgba(255, 207, 161, 0.6); // Checkbox Hover
-$delete-hover-bg: #ffd3a9; // Weiss + $primary-orange @60%, Papierkorb Hover
-$dropdown-hover-bg: rgba(217, 217, 217, 0.12); // #d9d9d9 @12%, Dropdown-Button Hover/offen
-$placeholder: #6f6373; // Platzhaltertext in Eingabefeldern, nicht in Figma, Kontrast ca. 5:1
+$primary-orange-60: rgba(255, 183, 112, 0.6);
+$secondary-orange-40: rgba(255, 207, 161, 0.4);
+$card-list-bg-hover: rgba(217, 217, 217, 0.16);
+$bg-card-20: rgba(250, 245, 254, 0.2);
+$secondary-orange-60: rgba(255, 207, 161, 0.6);
+$delete-hover-bg: #ffd3a9;
+$dropdown-hover-bg: rgba(217, 217, 217, 0.12);
+$placeholder: #6f6373;

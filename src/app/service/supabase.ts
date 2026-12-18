@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
 import { createClient, RealtimeChannel, SupabaseClient } from '@supabase/supabase-js';
 import { environment } from '../../environments/environment';
 import { NewQuestion, Option, Question, Survey } from '../models/survey';
@@ -15,6 +15,12 @@ export class Supabase {
   currentSurvey = signal<Survey | null>(null);
   detailLoading = signal(false);
   detailError = signal(false);
+
+  /** True if the end date of the current survey has passed. Voting is then locked. */
+  currentSurveyFinished = computed<boolean>(() => {
+    const endDate = this.currentSurvey()?.end_date;
+    return !!endDate && new Date(endDate) < new Date();
+  });
 
   /** Loads all surveys into `surveys` and sets the loading and error state. */
   async getSurveys(): Promise<void> {
@@ -158,11 +164,12 @@ export class Supabase {
   }
 
   /**
-   * Adds one vote to an option.
+   * Adds one vote to an option. Does nothing if the current survey has ended.
    * @param optionId The option that was chosen.
    * @param currentVotes The number of votes before this vote.
    */
   async addVote(optionId: number, currentVotes: number): Promise<void> {
+    if (this.currentSurveyFinished()) return;
     const { error } = await this.supabase
       .from('options')
       .update({ votes: currentVotes + 1 })

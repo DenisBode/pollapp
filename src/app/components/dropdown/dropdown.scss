@@ -1,8 +1,6 @@
 @use '../../../styles/colors' as *;
 @use '../../../styles/interactions' as *;
 
-// Dropdown laut Figma-Vorlage "Sort by categories".
-// Schriftgroesse des Buttons kommt von der Eltern-Komponente (font-size am app-dropdown).
 :host {
   position: relative;
   display: inline-flex;
@@ -11,7 +9,6 @@
   gap: 4px;
 }
 
-// Zustand geschlossen: transparent, Pfeil weiss
 .dropdown-toggle {
   display: flex;
   align-items: center;
@@ -42,7 +39,6 @@
   transition: transform $transition-default;
 }
 
-// Zustand geoeffnet: Hintergrund wie Hover, Pfeil orange und gedreht
 .dropdown-open {
   background-color: $dropdown-hover-bg;
 
@@ -52,7 +48,6 @@
   }
 }
 
-// Zustand nach Auswahl: gewaehlter Wert in Orange unter dem Button
 .dropdown-value {
   padding: 0 10px;
   color: $primary-orange;
@@ -60,7 +55,6 @@
   font-weight: 400;
 }
 
-// Menue: weiss, Radius 6, 206 px, ueber dem restlichen Inhalt
 .dropdown-list {
   position: absolute;
   top: calc(100% + 4px);
@@ -72,11 +66,10 @@
   border-radius: 6px;
   background-color: $white;
   list-style: none;
-  box-shadow: 0 4px 12px $shadow-dark-25; // nicht in Figma, trennt das Menue von hellen Feldern darunter
-  outline: none; // Fokus zeigt der markierte Eintrag ($purple-light)
+  box-shadow: 0 4px 12px $shadow-dark-25;
+  outline: none;
 }
 
-// Eintrag: Mulish 14, $primary-purple; Hover und Tastatur-Markierung $purple-light
 .dropdown-option {
   padding: 4px 6px;
   border-radius: 6px;

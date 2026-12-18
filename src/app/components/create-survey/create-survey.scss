@@ -3,7 +3,6 @@
 @use '../../../styles/breakpoints' as *;
 @use './create-survey-fields';
 
-// Karte
 .create {
   display: flex;
   flex-direction: column;
@@ -61,7 +60,6 @@
   }
 }
 
-// Secondary Button mit X
 .btn-cancel {
   display: flex;
   align-items: center;
@@ -80,10 +78,9 @@
 
   img {
     width: 20px;
-    filter: brightness(0) invert(1); // close.svg ist lila, in Figma weiss
+    filter: brightness(0) invert(1);
   }
 
-  // Figma mobil: nur das X
   @include respond-to(sm) {
     padding: 4px;
   }
@@ -100,8 +97,6 @@
   }
 }
 
-// Helles Panel mit zwei Spalten (Desktop als Grid wie im Figma-Screenshot):
-// links Name, Datum/Kategorie, Fragen; rechts Beschreibung und "Add next question"
 .panel {
   display: grid;
   grid-template-columns: 464px 1fr;
@@ -112,7 +107,6 @@
   border-radius: 0 80px 0 0;
   background-color: $overlay-purple;
 
-  // Figma mobil: eine Spalte, Reihenfolge Name, Kategorie, Datum, Beschreibung, Fragen
   @include respond-to(lg) {
     display: flex;
     flex-direction: column;
@@ -127,8 +121,6 @@
   }
 }
 
-// Spalten-Wrapper aufloesen: Felder liegen direkt im Grid (Desktop)
-// bzw. werden per "order" neu sortiert (mobil)
 .panel .panel-col {
   display: contents;
 }
@@ -165,7 +157,6 @@
   }
 }
 
-// Beschreibung rechts, so hoch wie Name + Datum zusammen
 .field-description {
   grid-column: 2;
   grid-row: 1 / span 2;
@@ -183,7 +174,6 @@
   }
 }
 
-// "Add next question" rechts auf Hoehe der ersten Frage
 .panel .btn-next-question,
 .panel .question-limit {
   grid-column: 2;
@@ -202,14 +192,12 @@
   gap: 4px;
 }
 
-// Datum links, "Choose category" rechts daneben auf Hoehe des Labels
 .field-row {
   display: flex;
   align-items: flex-start;
   gap: 16px;
 }
 
-// Eingabefeld mit Papierkorb rechts daneben (Name, Datum, Beschreibung)
 .input-row {
   display: flex;
   align-items: center;
@@ -237,20 +225,17 @@
   align-items: flex-start;
 }
 
-// Primary Button unten rechts
 .create-foot {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
 
-  // Figma mobil: Publish mittig
   @include respond-to(sm) {
     flex-direction: column;
   }
 }
 
-// Erklaerung zum Stern an den Pflichtfeldern (nicht in Figma)
 .required-hint {
   font-size: 16px;
 }
@@ -269,7 +254,6 @@
   @include disabled-button;
 }
 
-// Bestaetigung nach Publish (Figma "Overlay")
 .overlay {
   position: fixed;
   inset: 0;
@@ -286,7 +270,7 @@
   align-items: flex-start;
   gap: 15px;
   width: 357px;
-  max-width: calc(100vw - 32px); // passt auch auf schmale Handys
+  max-width: calc(100vw - 32px);
   padding: 14px 24px 14px 26px;
   border-radius: 5px 50px 5px 5px;
   background-color: $orange-light;
@@ -307,7 +291,6 @@
   cursor: pointer;
 }
 
-// Fehlermeldung unter Pflichtfeldern (Figma hat keinen Fehlerzustand)
 .error {
   display: block;
   margin-top: 4px;
@@ -317,7 +300,7 @@
 }
 
 .question-limit {
-  margin-top: 40px; // gleiche Position wie "Add next question"
+  margin-top: 40px;
 }
 
 .error-answer {

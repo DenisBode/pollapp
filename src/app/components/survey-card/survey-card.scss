@@ -63,7 +63,6 @@ a {
   height: 310px;
   padding: 40px 44px;
 
-  // Figma "Highlights card_ Mob.": 250 x 233
   @include respond-to(sm) {
     width: 250px;
     height: 233px;

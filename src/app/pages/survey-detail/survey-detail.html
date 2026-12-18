@@ -42,27 +42,26 @@
           <div class="question-block">
             <h2 class="question">{{ question.text }}</h2>
 
-            @if (!isFinished()) {
-              @if (question.allow_multiple) {
-                <p class="hint">More than one answer is possible.</p>
-              }
-
-              <div class="answers">
-                @for (option of optionsFor(question.id); track option.id) {
-                  <label class="answer">
-                    <input
-                      class="answer-input"
-                      [type]="question.allow_multiple ? 'checkbox' : 'radio'"
-                      [name]="'question-' + question.id"
-                      [checked]="selectedIds().includes(option.id)"
-                      (change)="toggleOption(option.id, question)"
-                    />
-                    <span class="answer-letter">{{ letter($index) }}.</span>
-                    <span class="answer-text">{{ option.text }}</span>
-                  </label>
-                }
-              </div>
+            @if (question.allow_multiple && !isFinished()) {
+              <p class="hint">More than one answer is possible.</p>
             }
+
+            <div class="answers">
+              @for (option of optionsFor(question.id); track option.id) {
+                <label class="answer" [class.answer-disabled]="isFinished()">
+                  <input
+                    class="answer-input"
+                    [type]="question.allow_multiple ? 'checkbox' : 'radio'"
+                    [name]="'question-' + question.id"
+                    [checked]="selectedIds().includes(option.id)"
+                    [disabled]="isFinished()"
+                    (change)="toggleOption(option.id, question)"
+                  />
+                  <span class="answer-letter">{{ letter($index) }}.</span>
+                  <span class="answer-text">{{ option.text }}</span>
+                </label>
+              }
+            </div>
           </div>
         }
       </div>
@@ -76,6 +75,8 @@
         >
           Complete survey
         </button>
+      } @else {
+        <p class="ended-hint">This survey has ended.</p>
       }
     </section>
 

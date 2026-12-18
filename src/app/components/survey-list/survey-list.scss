@@ -55,12 +55,11 @@
   gap: 32px;
   padding: 0 10px;
 
-  // Figma mobil: eine Reihe, seitlich wischbar, naechste Karte schaut rechts heraus
   @include respond-to(sm) {
     flex-wrap: nowrap;
     justify-content: flex-start;
     gap: 16px;
-    margin-inline: -$page-gutter-sm; // Reihe bis an den Bildschirmrand
+    margin-inline: -$page-gutter-sm;
     padding: 0 $page-gutter-sm 8px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -116,7 +115,6 @@
   background-color: $primary-orange;
 }
 
-// Schriftgroesse fuer den Dropdown-Button (Komponente app-dropdown)
 .category-dropdown {
   font-size: 18px;
 }
@@ -131,7 +129,6 @@
   }
 }
 
-// Lade-, Fehler- und Leerzustand (nicht in Figma, schlicht gehalten)
 .state {
   display: flex;
   flex-direction: column;

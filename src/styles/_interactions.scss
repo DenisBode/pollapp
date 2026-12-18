@@ -1,13 +1,5 @@
 @use 'colors' as *;
 
-// Zentrale Hover-Zustaende laut Figma (Komponenten-Varianten "hover").
-// Einbinden in einer Komponente:
-//   @use '../../../styles/interactions' as *;
-//   .mein-button { @include hover-primary-button; }
-
-// Hover nur mit Maus (sonst "klebt" er auf Touchgeraeten nach dem Tippen).
-// Dazu :active als kurzes Feedback beim Druecken (Figma mobil: "on press").
-// $filter haengt eine Bedingung an, z. B. ':not(:disabled)'.
 @mixin on-hover($filter: '') {
   @media (hover: hover) and (pointer: fine) {
     &:hover#{$filter} {
@@ -20,11 +12,9 @@
   }
 }
 
-// Dauern laut Figma-Prototyp (Smart Animate, ease-out)
-$transition-fast: 0.1s ease-out; // Bald-endende-Karte
-$transition-default: 0.3s ease-out; // Primary Button, Listenkarte
+$transition-fast: 0.1s ease-out;
+$transition-default: 0.3s ease-out;
 
-// Primary Button: $secondary-orange -> $primary-orange
 @mixin hover-primary-button {
   transition: background-color $transition-default;
 
@@ -33,28 +23,24 @@ $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
   }
 }
 
-// Secondary Button: Orange 30 % -> 60 % (Figma ohne Animation)
 @mixin hover-secondary-button {
   @include on-hover(':not(:disabled)') {
     background-color: $primary-orange-60;
   }
 }
 
-// Tertiary Button: transparent -> $bg-card 20 % (Figma ohne Animation)
 @mixin hover-tertiary-button {
   @include on-hover(':not(:disabled)') {
     background-color: $bg-card-20;
   }
 }
 
-// Reiter: Hover $secondary-orange, der aktive Reiter bleibt $primary-orange
 @mixin hover-tab($active-class: '.tab-active') {
   @include on-hover(':not(#{$active-class})') {
     background-color: $secondary-orange;
   }
 }
 
-// Bald-endende-Karte: Hintergrund $purple-light, Badge $primary-orange
 @mixin hover-card-soon($badge: '.card-deadline') {
   transition: background-color $transition-fast;
 
@@ -71,7 +57,6 @@ $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
   }
 }
 
-// Listenkarte: Hintergrund 8 % -> 16 %
 @mixin hover-card-list {
   transition: background-color $transition-default;
 
@@ -80,7 +65,6 @@ $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
   }
 }
 
-// Antwortzeile Detailseite: $secondary-orange 40 %, Radius 3 (Figma ohne Animation)
 @mixin hover-answer {
   border-radius: 3px;
 
@@ -89,8 +73,6 @@ $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
   }
 }
 
-// Primary Button mit Icon (Figma "hover Add"): Icon ist 0 breit und blendet beim Hover ein.
-// HTML: <button class="..."> Text <span class="btn-icon"><img ... /></span></button>
 @mixin primary-button-icon {
   display: inline-flex;
   align-items: center;
@@ -113,7 +95,6 @@ $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
     }
   }
 
-  // nur mit Maus, auf Touch soll der Button beim Tippen nicht breiter werden
   @media (hover: hover) and (pointer: fine) {
     &:hover .btn-icon {
       width: 24px;
@@ -123,7 +104,6 @@ $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
   }
 }
 
-// Gesperrter Button: ausgegraut. Eigene Annahme, Figma definiert keinen Disabled-Zustand.
 @mixin disabled-button {
   &:disabled {
     opacity: 0.5;
@@ -131,7 +111,6 @@ $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
   }
 }
 
-// Vergroessert nur die Klickflaeche auf mind. 44 x 44 px (Touch), sieht unveraendert aus
 @mixin touch-target {
   position: relative;
 
@@ -146,7 +125,6 @@ $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
   }
 }
 
-// Dropdown-Button: Hintergrund #d9d9d9 12 %, Pfeil $primary-orange
 @mixin hover-dropdown($arrow: '.dropdown-arrow') {
   @include on-hover {
     background-color: $dropdown-hover-bg;
@@ -157,7 +135,6 @@ $transition-default: 0.3s ease-out; // Primary Button, Listenkarte
   }
 }
 
-// Dropdown-Eintrag: Hintergrund $purple-light
 @mixin hover-dropdown-option {
   @include on-hover {
     background-color: $purple-light;

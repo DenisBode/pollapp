@@ -28,10 +28,7 @@ export class SurveyDetail implements OnInit, OnDestroy {
   private optionsChannel: RealtimeChannel | null = null;
 
   /** True if the end date of the survey has passed. Voting is then disabled. */
-  isFinished = computed<boolean>(() => {
-    const endDate = this.dbService.currentSurvey()?.end_date;
-    return !!endDate && new Date(endDate) < new Date();
-  });
+  isFinished = this.dbService.currentSurveyFinished;
 
   /** Sum of all votes of the survey. */
   totalVotes = computed<number>(() =>
@@ -99,10 +96,12 @@ export class SurveyDetail implements OnInit, OnDestroy {
 
   /**
    * Selects or deselects an option. Single choice questions keep only one selected option.
+   * Does nothing if the survey has ended.
    * @param id The option that was clicked.
    * @param question The question the option belongs to.
    */
   toggleOption(id: number, question: Question): void {
+    if (this.isFinished()) return;
     if (question.allow_multiple) {
       this.selectedIds.update((ids) =>
         ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id],

@@ -2,9 +2,8 @@
 @use '../../../styles/interactions' as *;
 @use '../../../styles/breakpoints' as *;
 
-// Hover der Illustration: Teile gleiten mit leichtem Nachfedern an ihre Hover-Position
-$move-duration: 0.5s; // Figma: 0.25s
-$move-easing: cubic-bezier(0.34, 1.56, 0.64, 1); // federt kurz ueber das Ziel hinaus
+$move-duration: 0.5s;
+$move-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
 
 .hero {
   display: flex;
@@ -28,7 +27,6 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1); // federt kurz ueber das Ziel h
   width: 712px;
   max-width: 100%;
 
-  // Figma mobil: Titel, Grafik, Text, Button. Wrapper aufloesen, damit "order" greift
   @include respond-to(sm) {
     display: contents;
   }
@@ -87,7 +85,6 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1); // federt kurz ueber das Ziel h
   @include hover-primary-button;
   @include primary-button-icon;
 
-  // Figma mobil: mittig, orange, Plus immer sichtbar (kein Hover auf Touch)
   @include respond-to(sm) {
     order: 4;
     align-self: center;
@@ -102,17 +99,15 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1); // federt kurz ueber das Ziel h
   }
 }
 
-// Illustration: Handy + 4 Einzelteile, absolut im 426 x 420 Container (Werte aus Figma)
 .visual {
   position: relative;
   flex-shrink: 0;
   width: 426px;
   height: 420px;
 
-  // Kleiner skalieren, statt alle Einzelpositionen neu zu rechnen (eigene Annahme)
   @include respond-to(sm) {
     order: 2;
-    margin-bottom: -126px; // 420px * 0.3, Platz unter der verkleinerten Grafik freigeben
+    margin-bottom: -126px;
     transform: scale(0.7);
     transform-origin: top center;
   }
@@ -133,11 +128,10 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1); // federt kurz ueber das Ziel h
   pointer-events: none;
 }
 
-// Ruheposition (Figma Variante 1)
 .visual-check {
   top: 258px;
   left: 277px;
-  z-index: 0; // liegt halb hinter dem Handy
+  z-index: 0;
   width: 80px;
 }
 
@@ -159,14 +153,11 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1); // federt kurz ueber das Ziel h
   width: 75px;
 }
 
-// Bewegung nur mit Maus und wenn das System Animationen erlaubt.
-// Transitions statt Keyframes: beim Verlassen gleitet alles weich zurueck.
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .visual-part {
     transition: transform $move-duration $move-easing;
   }
 
-  // leicht versetzt nacheinander
   .visual-bubble {
     transition-delay: 0.05s;
   }
@@ -179,19 +170,16 @@ $move-easing: cubic-bezier(0.34, 1.56, 0.64, 1); // federt kurz ueber das Ziel h
     transition-delay: 0.15s;
   }
 
-  // Zurueck: Haken sofort wieder hinter das Handy
   .visual-check {
     transition:
       transform $move-duration $move-easing,
       z-index 0s;
   }
 
-  // Hover-Position (Figma Variante 2)
   .visual:hover {
     .visual-check {
       z-index: 2;
       transform: translate(49px, -3px) scale(1.18);
-      // erst nach vorne, wenn er neben dem Handy ist
       transition:
         transform $move-duration $move-easing,
         z-index 0s ($move-duration * 0.4);
