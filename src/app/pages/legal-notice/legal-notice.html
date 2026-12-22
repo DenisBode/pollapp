@@ -1,0 +1,50 @@
+<app-header />
+
+<main class="legal">
+  <h1 class="legal-title">Legal Notice</h1>
+
+  <h2 class="legal-heading">Information pursuant to § 5 DDG</h2>
+  <p class="legal-text">
+    {{ owner.name }}<br />
+    {{ owner.street }}<br />
+    {{ owner.postalCodeAndCity }}<br />
+    Germany
+  </p>
+
+  <h2 class="legal-heading">Contact</h2>
+  <p class="legal-text">
+    E-mail: <a class="legal-link" [href]="'mailto:' + owner.email">{{ owner.email }}</a>
+  </p>
+
+  <h2 class="legal-heading">Responsible for the content pursuant to § 18 (2) MStV</h2>
+  <p class="legal-text">{{ owner.name }}, address as above</p>
+
+  <h2 class="legal-heading">About this project</h2>
+  <p class="legal-text">
+    Poll App is a non-commercial learning project created during the training at the Developer
+    Akademie.
+  </p>
+
+  <h2 class="legal-heading">Surveys created by visitors</h2>
+  <p class="legal-text">
+    Anyone can create a survey in this app. These surveys are the content of their authors. I do
+    not check them in advance. If I become aware of unlawful content, I will remove it immediately.
+    You can report such content to the e-mail address above.
+  </p>
+
+  <h2 class="legal-heading">Liability for content</h2>
+  <p class="legal-text">
+    The content created by me was made with care. However, I cannot guarantee that it is correct,
+    complete and up to date. As a service provider I am responsible for my own content under the
+    general laws.
+  </p>
+
+  <h2 class="legal-heading">Copyright</h2>
+  <p class="legal-text">
+    The texts, images and code of this site are subject to German copyright law. Any use beyond the
+    limits of copyright law requires my written consent. The design is based on the learning
+    material of the training.
+  </p>
+</main>
+
+<app-footer />

@@ -1,0 +1,55 @@
+@use 'colors' as *;
+@use 'breakpoints' as *;
+
+/** Layout shared by the legal notice and the privacy policy. */
+@mixin legal-page {
+  .legal {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 56px 0 72px;
+    @include page-width(820px);
+
+    @include respond-to(sm) {
+      padding: 32px 0 48px;
+    }
+  }
+
+  .legal-title {
+    margin-bottom: 16px;
+    color: $primary-orange;
+    font-family: 'Nerko One', cursive;
+    font-size: 56px;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+
+    @include respond-to(sm) {
+      font-size: 40px;
+    }
+  }
+
+  .legal-heading {
+    margin-top: 24px;
+    color: $secondary-orange;
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  .legal-text,
+  .legal-list {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .legal-list {
+    margin: 0;
+    padding-left: 24px;
+  }
+
+  .legal-link {
+    color: $primary-orange;
+    text-decoration: underline;
+  }
+}

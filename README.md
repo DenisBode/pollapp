@@ -30,6 +30,7 @@ These go beyond the required user stories:
 - **Save feedback:** "Publish" and "Complete survey" are locked while saving. If saving fails, an error message is shown.
 - **Clear buttons:** Trash icons empty a field or remove a question or an answer.
 - **Placeholder switch:** All placeholder texts of the form can be turned on or off with `SHOW_PLACEHOLDERS` in `src/app/constants/placeholders.ts`.
+- **Legal pages:** The footer links to a legal notice (`/legal-notice`) and a privacy policy (`/privacy`). The owner data is kept in `src/app/constants/owner.ts`.
 - **Fallback route:** Unknown paths lead back to the home screen.
 - **Accessibility:** Status and error messages, the dialog and the result bars carry ARIA roles. The form and the dropdown can be used with the keyboard.
 - **Animated hero:** The parts of the hero illustration move on hover. The animation is skipped on touch devices and with reduced motion.
@@ -152,9 +153,9 @@ Upload the content of `dist/pollapp/browser/` to that folder, including the hidd
 ```text
 src/
 ├── app/
-│   ├── components/     Reusable parts: header, hero, survey-list, survey-card,
+│   ├── components/     Reusable parts: header, footer, hero, survey-list, survey-card,
 │   │                   create-survey, dropdown
-│   ├── pages/          Routed pages: home, survey-detail
+│   ├── pages/          Routed pages: home, survey-detail, legal-notice, privacy
 │   ├── service/        Supabase service (data access, Realtime, loading and error state),
 │   │                   voted surveys (local storage)
 │   ├── models/         Interfaces: Survey, Question, Option

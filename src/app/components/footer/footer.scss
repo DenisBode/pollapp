@@ -1,0 +1,33 @@
+@use '../../../styles/colors' as *;
+@use '../../../styles/interactions' as *;
+@use '../../../styles/breakpoints' as *;
+
+.footer {
+  padding-bottom: 32px;
+  @include page-width;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: $primary-orange;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+
+  @include on-hover {
+    text-decoration: underline;
+  }
+}
+
+.footer-light .footer-link {
+  color: $primary-purple;
+}

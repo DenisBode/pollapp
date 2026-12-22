@@ -1,6 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CreateSurvey } from '../../components/create-survey/create-survey';
+import { Footer } from '../../components/footer/footer';
 import { Header } from '../../components/header/header';
 import { Hero } from '../../components/hero/hero';
 import { SurveyList } from '../../components/survey-list/survey-list';
@@ -8,7 +9,7 @@ import { SurveyList } from '../../components/survey-list/survey-list';
 /** Home screen: hero, survey list and the create form as overlay. */
 @Component({
   host: { '(document:keydown.escape)': 'showCreate.set(false)' },
-  imports: [Header, Hero, SurveyList, CreateSurvey],
+  imports: [Header, Hero, SurveyList, CreateSurvey, Footer],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',

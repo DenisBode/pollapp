@@ -1,0 +1,97 @@
+<app-header />
+
+<main class="legal">
+  <h1 class="legal-title">Privacy Policy</h1>
+
+  <h2 class="legal-heading">Controller</h2>
+  <p class="legal-text">
+    {{ owner.name }}<br />
+    {{ owner.street }}, {{ owner.postalCodeAndCity }}, Germany<br />
+    E-mail: <a class="legal-link" [href]="'mailto:' + owner.email">{{ owner.email }}</a>
+  </p>
+
+  <h2 class="legal-heading">Hosting</h2>
+  <p class="legal-text">
+    This site is hosted by IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, Germany. A data
+    processing agreement pursuant to Art. 28 GDPR is in place with the provider.
+  </p>
+
+  <h2 class="legal-heading">Server log files</h2>
+  <p class="legal-text">When you visit this site, the server automatically stores data in log files:</p>
+  <ul class="legal-list">
+    <li>IP address</li>
+    <li>date and time of the request</li>
+    <li>page requested</li>
+    <li>browser type and browser version</li>
+    <li>operating system used</li>
+    <li>referrer URL</li>
+  </ul>
+  <p class="legal-text">
+    This is technically necessary to deliver the site and to operate it securely (Art. 6 (1) (f)
+    GDPR). I do not combine this data with other data.
+  </p>
+
+  <h2 class="legal-heading">Encryption</h2>
+  <p class="legal-text">
+    This site is transmitted in encrypted form via HTTPS (TLS). You can recognise this by the lock
+    symbol in the address bar of your browser.
+  </p>
+
+  <h2 class="legal-heading">Surveys and votes</h2>
+  <p class="legal-text">
+    The surveys, their questions, answers and the number of votes per answer are stored in a
+    database provided by Supabase. Your browser connects to it directly, also for the live
+    results. Supabase therefore receives technical data of your connection, such as your IP address.
+  </p>
+  <p class="legal-text">
+    There are no user accounts. If you create a survey, the title, description, category, end date,
+    questions and answers you enter are saved there and are visible to all visitors. Please do not
+    enter personal data into a survey. A vote is saved only as a count per answer, without your name
+    or any other information about you. The legal basis is my legitimate interest in providing the
+    app (Art. 6 (1) (f) GDPR).
+  </p>
+
+  <h2 class="legal-heading">Cookies, local storage and tracking</h2>
+  <p class="legal-text">
+    This site does not set any cookies and does not use any analytics or tracking services. The
+    fonts are loaded from my own server, not from an external provider.
+  </p>
+  <p class="legal-text">
+    After you vote, your browser remembers the survey in its local storage, so that the answers are
+    locked and you can vote only once per browser. Only the number of the survey is stored. This
+    stays on your device and is not sent to me. You can delete it in your browser settings; you can
+    then vote again.
+  </p>
+
+  <h2 class="legal-heading">External links</h2>
+  <p class="legal-text">
+    If you follow a link to another website, the privacy policy of its provider applies from then
+    on.
+  </p>
+
+  <h2 class="legal-heading">Your rights</h2>
+  <p class="legal-text">
+    You have the right of access, rectification, erasure and restriction of the processing of your
+    data, as well as the right to data portability and the right to object. To exercise these
+    rights, please use the e-mail address given above.
+  </p>
+  <p class="legal-text">
+    If I process data on the basis of a legitimate interest (Art. 6 (1) (f) GDPR), you can object
+    to this processing at any time under Art. 21 GDPR on grounds relating to your particular
+    situation.
+  </p>
+
+  <h2 class="legal-heading">Right to lodge a complaint</h2>
+  <p class="legal-text">
+    You can lodge a complaint with a data protection supervisory authority. The authority
+    responsible for me is the Landesbeauftragte für den Datenschutz und die Informationsfreiheit
+    Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart, Germany.
+  </p>
+
+  <h2 class="legal-heading">Changes</h2>
+  <p class="legal-text">
+    I will update this privacy policy when the app or the legal requirements change.
+  </p>
+</main>
+
+<app-footer />

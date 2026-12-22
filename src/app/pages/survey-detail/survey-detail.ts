@@ -2,6 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { RealtimeChannel } from '@supabase/supabase-js';
+import { Footer } from '../../components/footer/footer';
 import { Header } from '../../components/header/header';
 import { Option, Question } from '../../models/survey';
 import { Supabase } from '../../service/supabase';
@@ -10,7 +11,7 @@ import { answerLetter } from '../../utils/answer-letter';
 
 /** Detail page of a survey: voting on the left, live results on the right. */
 @Component({
-  imports: [DatePipe, Header, RouterLink],
+  imports: [DatePipe, Footer, Header, RouterLink],
   selector: 'app-survey-detail',
   styleUrl: './survey-detail.scss',
   templateUrl: './survey-detail.html',
