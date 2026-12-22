@@ -1,6 +1,8 @@
 RewriteEngine On
-RewriteBase /angular-projects/pollapp/
 
+# Real files and folders are delivered as they are. Every other address, such as /privacy or
+# /survey/44, is handed to index.html, so that the Angular router can show the page.
+# The app runs at the root of its subdomain, so no RewriteBase is needed.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.html [L]
+RewriteRule ^ /index.html [L]
