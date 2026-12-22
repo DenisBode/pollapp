@@ -1,10 +1,10 @@
-# Poll App
+# PollApp
 
 A survey app built with Angular and Supabase. Users can browse surveys, create their own, vote, and watch the results update live.
 
-This is a school project of the Developer Akademie.
+This is a learning project of the Developer Akademie.
 
-**Live demo:** <https://denisbode.developerakademie.net/angular-projects/pollapp/>
+**Live:** https://pollapp.denis-bode.de
 
 ## Features
 
@@ -177,3 +177,9 @@ The layout follows the Figma design of the Developer Akademie. Figma does not de
 - **No login:** Surveys and votes are anonymous. A vote is only remembered in the same browser.
 - **Vote counting:** The app reads the current count and writes it back increased by one. Two votes at the same moment can result in only one being counted.
 - **Open write access:** The anonymous role may update `options`, which the voting needs. Anyone with the publishable key could change vote counts.
+
+## Contact
+
+- Portfolio: https://denis-bode.de
+- LinkedIn: https://www.linkedin.com/in/denis-sven-bode-981b4223b
+- GitHub: https://github.com/DenisBode
